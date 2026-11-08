@@ -133,7 +133,7 @@ export default function Footer() {
           <a
             href="https://webinoo.online"
             target="_blank"
-            rel="noopener"
+            rel="nofollow noopener noreferrer"
             className="webinoo-link"
             title="webinOO — تصميم مواقع وتحسين الظهور في Google بالكويت"
           >
