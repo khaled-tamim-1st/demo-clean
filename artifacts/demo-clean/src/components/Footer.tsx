@@ -30,7 +30,7 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-about-text">
-              الشركة الرائدة في خدمات التنظيف الشامل ومكافحة الحشرات والقوارض والتعقيم البيئي بجميع محافظات الكويت. نعتمد على ماكينات إيطالية متطورة ومبيدات صحية معتمدة تضمن سلامة عائلتك ومنشأتك مع كفالة وضمان موثق.
+              شركة خدمات التنظيف الشامل ومكافحة الحشرات والقوارض والتعقيم البيئي بجميع محافظات الكويت. نعتمد على ماكينات تنظيف متطورة مع كفالة 6 شهور خطية.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
               <a href={COMPANY_INFO.phoneTel} className="footer-phone-cta">
@@ -104,7 +104,7 @@ export default function Footer() {
                 <MapPin size={13} style={{ color: '#bee58f' }} /> نغطي جميع مناطق دولة الكويت الست
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <ShieldCheck size={13} style={{ color: '#bee58f' }} /> ترخيص رقم: {COMPANY_INFO.licenseNumber} | س.ت: {COMPANY_INFO.commercialRegister}
+                <ShieldCheck size={13} style={{ color: '#bee58f' }} /> س.ت: {COMPANY_INFO.commercialRegister}
               </span>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <div className="footer-copy">
-            © {currentYear} ديمو كلين. شركة مرخصة برقم {COMPANY_INFO.licenseNumber} - سجل تجاري {COMPANY_INFO.commercialRegister}. جميع الحقوق محفوظة لخدمات التنظيف ومكافحة الحشرات والقوارض في الكويت.
+            © {currentYear} ديمو كلين. سجل تجاري {COMPANY_INFO.commercialRegister}. جميع الحقوق محفوظة لخدمات التنظيف ومكافحة الحشرات والقوارض في الكويت.
           </div>
           <div className="footer-bottom-links">
             <Link href="/cleaning-services">خدمات التنظيف</Link>

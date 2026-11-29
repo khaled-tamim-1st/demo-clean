@@ -16,8 +16,8 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { COMPANY_INFO } from '@/data/company';
 
 export const metadata: Metadata = {
-  title: 'من نحن - شركة ديمو كلين الرائدة بالكويت',
-  description: 'تعرف على ديمو كلين، الشركة الرائدة في مكافحة الآفات والتنظيف في الكويت. خبراء معتمدون ومبيدات مرخصة من وزارة الصحة وضمان حقيقي معتمد.',
+  title: 'من نحن - شركة ديمو كلين بالكويت',
+  description: 'تعرف على ديمو كلين، شركة مكافحة الآفات والتنظيف في الكويت. كفالة 6 شهور خطية على جميع الخدمات.',
   keywords: [
     'عن ديمو كلين',
     'شركة مكافحة حشرات معتمدة الكويت',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'عن ديمو كلين | ريادة مكافحة الحشرات والتنظيف بالكويت',
-    description: 'تعرف على ديمو كلين، الشركة الرائدة في مكافحة الآفات والتنظيف في الكويت بمبيدات مرخصة من وزارة الصحة وضمان خطي معتمد.',
+    description: 'تعرف على ديمو كلين، شركة مكافحة الآفات والتنظيف في الكويت مع كفالة 6 شهور خطية.',
     url: 'https://democleankw.com/about',
     type: 'website',
     images: ['/og-image.jpg'],
@@ -45,16 +45,16 @@ export default function AboutPage() {
         <div className="container">
           <div className="page-header-content">
             <span className="eyebrow" style={{ color: '#bee58f' }}>
-              ريادة وخبرة معتمدة
+              خدمة في جميع محافظات الكويت
             </span>
             <h1>عن شركة ديمو كلين لمكافحة الحشرات بالكويت</h1>
             <p>
               تأسست ديمو كلين برؤية واضحة: تقديم خدمات مكافحة آفات وقوارض بمعايير علمية وبيئية صارمة، تجمع بين الفعالية الألمانية الحاسمة والأمان التام لصحة العائلة وراحة المكان.
             </p>
             <div className="page-header-meta">
-              <span><FileText size={16} /> ترخيص رقم: {COMPANY_INFO.licenseNumber}</span>
+              <span><FileText size={16} /> سجل تجاري: {COMPANY_INFO.commercialRegister}</span>
               <span><ShieldCheck size={16} /> سجل تجاري: {COMPANY_INFO.commercialRegister}</span>
-              <span><Award size={16} /> مبيدات مصرحة من وزارة الصحة الكويتية</span>
+              <span><Award size={16} /> بروتوكول مكافحة متكاملة IPM</span>
               <span><Clock size={16} /> خدمة 24 ساعة لجميع المحافظات</span>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 في بيئة مناخية قاسية مثل الكويت ذات الصيف الحار جداً، تتكاثر الحشرات وتتسلل إلى المباني باحثة عن الرطوبة والبرودة. لعقود، اعتمد السوق على العمالة غير المتخصصة أو مبيدات كيميائية تقليدية ذات روائح نفاذة وأضرار تنفسية بالغة.
               </p>
               <p className="section-copy" style={{ marginTop: '12px' }}>
-                انطلقت ديمو كلين بخبرات هندسية متخصصة لتغيير هذه المعادلة جذرياً؛ نعتمد حصراً على نظام المكافحة المتكاملة (IPM)، واستخدام الجل الألماني المتطور والمبيدات الميكروكبسولية المعتمدة. نحقق نسبة إبادة 100% بأمان تام على الرضع، كبار السن، والحيوانات الأليفة، دون أن يضطر أفراد الأسرة إلى مغادرة منزلهم أو إفراغ خزائنهم.
+                تعتمد ديمو كلين نظام المكافحة المتكاملة (IPM) وتستخدم جل أدفايون الأمريكي والمبيدات الميكروكبسولية، دون أن يضطر أفراد الأسرة إلى مغادرة منزلهم أو إفراغ خزائنهم.
               </p>
             </div>
 
@@ -98,7 +98,7 @@ export default function AboutPage() {
                   <div>
                     <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>الأمان الصحي والبيئي أولاً:</strong>
                     <div style={{ fontSize: '12px', color: '#687771', marginTop: '2px' }}>
-                      لا نستخدم أي مادة دون التحقق من مطابقتها لاشتراطات وزارة الصحة الكويتية ومنظمة الصحة العالمية (WHO).
+                      نخدم المنازل والمنشآت في جميع محافظات الكويت.
                     </div>
                   </div>
                 </div>
@@ -141,22 +141,22 @@ export default function AboutPage() {
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#f1f5eb', color: '#559a35', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                   <Award size={24} />
                 </div>
-                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>ترخيص وزارة الصحة</h4>
-                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>جميع مبيداتنا مسجلة ومعتمدة من قبل إدارة التسجيل والمراقبة الطبية بوزارة الصحة الكويتية.</p>
+                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>مواد المكافحة المستخدمة</h4>
+                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم جل أدفايون الأمريكي ومبيدات الكبسولات الدقيقة والبخار الحراري حسب نوع الآفة.</p>
               </div>
               <div style={{ background: '#fff', padding: '24px', borderRadius: '10px', border: '1px solid #e1e3da', textAlign: 'center' }}>
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#f1f5eb', color: '#559a35', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                   <ShieldCheck size={24} />
                 </div>
-                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>شركة مرخصة رسمياً</h4>
-                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نعمل بشكل قانوني بترخيص رقم {COMPANY_INFO.licenseNumber} وسجل تجاري رقم {COMPANY_INFO.commercialRegister}.</p>
+                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>سجل تجاري رسمي</h4>
+                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نعمل بسجل تجاري رقم {COMPANY_INFO.commercialRegister}.</p>
               </div>
               <div style={{ background: '#fff', padding: '24px', borderRadius: '10px', border: '1px solid #e1e3da', textAlign: 'center' }}>
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#f1f5eb', color: '#559a35', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                   <CheckCircle2 size={24} />
                 </div>
                 <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>وكلاء مبيدات عالمية</h4>
-                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم منتجات أصلية (أمريكية وألمانية) مثبتة الفعالية وغير ضارة بالصحة العامة.</p>
+                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم جل أدفايون الأمريكي وجل بوسيدون الكوري ومبيدات الكبسولات الدقيقة.</p>
               </div>
             </div>
           </div>

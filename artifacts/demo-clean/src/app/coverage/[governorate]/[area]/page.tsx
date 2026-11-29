@@ -125,7 +125,7 @@ export default async function AreaDetailPage({ params }: Props) {
 
             <div className="page-header-meta">
               <span><Clock size={16} /> سرعة الوصول لمنطقة {area.name}: {area.responseTime}</span>
-              <span><ShieldCheck size={16} /> كفالة معتمدة تصل إلى 6 أشهر - 10 سنوات</span>
+              <span><ShieldCheck size={16} /> كفالة 6 شهور خطية</span>
               <span><MapPin size={16} /> سيارات فنية قريبة من {area.landmarks[0] || 'المنطقة'}</span>
             </div>
 

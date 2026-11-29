@@ -8,7 +8,7 @@ import { COMPANY_INFO } from '@/data/company';
 
 export const metadata: Metadata = {
   title: 'اتصل بنا | حجز موعد مكافحة وتنظيف',
-  description: 'اتصل الآن بـ ديمو كلين على رقم مكافحة حشرات الكويت. طوارئ 24/7 لكافة المحافظات، استجابة خلال 30 دقيقة، ومعاينة مجانية للمنازل والشركات.',
+  description: 'اتصل الآن بـ ديمو كلين على رقم مكافحة حشرات الكويت. طوارئ 24/7 لكافة المحافظات ومعاينة مجانية للمنازل والشركات.',
   keywords: [
     'رقم مكافحة حشرات الكويت',
     'اتصال مكافحة حشرات',
@@ -67,11 +67,11 @@ export default function ContactPage() {
             </span>
             <h1>تواصل مع ديمو كلين لحجز المعاينة الفورية</h1>
             <p>
-              فريق الطوارئ الخاص بنا جاهز لتلقي اتصالاتكم واستفساراتكم على مدار 24 ساعة يومياً. نضمن سرعة الاستجابة ووصول فريقنا الفني المتخصص لأي منطقة في محافظات الكويت الست خلال 30 دقيقة، مع تقييم مجاني فوري عبر الهاتف أو الواتساب.
+              نستقبل اتصالاتكم واستفساراتكم على مدار 24 ساعة يومياً. نصل إلى أي منطقة في محافظات الكويت الست، مع تقييم مجاني عبر الهاتف أو الواتساب.
             </p>
             <div className="page-header-meta">
               <span><Clock size={16} /> خدمة عملاء 24/7 دون انقطاع</span>
-              <span><MapPin size={16} /> نغطي جميع محافظات الكويت الست في 30 دقيقة</span>
+              <span><MapPin size={16} /> نغطي جميع محافظات الكويت الست</span>
             </div>
           </div>
         </div>
@@ -157,11 +157,11 @@ export default function ContactPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#296142', fontWeight: 700 }}>
                   <CheckCircle2 size={16} style={{ color: '#559a35' }} />
-                  <span>شركة ديمو كلين (Demo Clean) كويتية معتمدة ومرخصة</span>
+                  <span>شركة ديمو كلين (Demo Clean) كويتية</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <FileText size={16} style={{ color: '#559a35' }} />
-                  <span>رقم الترخيص: <strong style={{ color: '#1b3f5a' }}>{COMPANY_INFO.licenseNumber}</strong></span>
+                  <span>سجل تجاري: <strong style={{ color: '#1b3f5a' }}>{COMPANY_INFO.commercialRegister}</strong></span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <ShieldCheck size={16} style={{ color: '#559a35' }} />

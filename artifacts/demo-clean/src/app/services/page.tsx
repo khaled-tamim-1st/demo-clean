@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'خدمات مكافحة الحشرات والقوارض بالكويت | ديمو كلين',
-    description: 'دليل خدمات مكافحة الآفات والحشرات من ديمو كلين الكويت مع كفالة 6 شهور ومبيدات مرخصة من وزارة الصحة.',
+    description: 'دليل خدمات مكافحة الآفات والحشرات من ديمو كلين الكويت مع كفالة 6 شهور خطية.',
     url: 'https://democleankw.com/services',
     type: 'website',
     images: ['/og-image.jpg'],
@@ -46,17 +46,17 @@ export default function ServicesPage() {
       <section className="page-header" dir="rtl">
         <div className="container">
           <div className="page-header-content">
-            <span className="eyebrow" style={{ color: '#bee58f' }}>شركة معتمدة بوزارة الصحة - ترخيص رقم 14620/2025</span>
+            <span className="eyebrow" style={{ color: '#bee58f' }}>كفالة 6 شهور خطية على جميع الخدمات</span>
             <h1>خدمات مكافحة الحشرات والقوارض في الكويت</h1>
             <p>
-              في ديمو كلين نطبق بروتوكولات الإدارة المتكاملة للآفات (IPM) المعتمدة عالمياً. 
+              في ديمو كلين نطبق بروتوكولات الإدارة المتكاملة للآفات (IPM). 
               نستخدم مبيدات الكبسولات الدقيقة وتقنيات الحقن والتبخير المصممة خصيصاً لتحمل حرارة صيف الكويت القاسية (50°C+). 
-              حلولنا آمنة تماماً للأطفال، الحوامل، ومرضى الربو والحيوانات الأليفة.
+              نرشدك بخطوات واضحة قبل كل معالجة وبعدها.
             </p>
             <div className="page-header-meta" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <span><ShieldCheck size={16} /> مبيدات مرخصة بوزارة الصحة (WHO)</span>
-              <span><Clock size={16} /> استجابة خلال 30 دقيقة</span>
-              <span><Award size={16} /> كفالة خطية (6 أشهر إلى 10 سنوات)</span>
+              <span><ShieldCheck size={16} /> بروتوكول IPM للمكافحة المتكاملة</span>
+              <span><Clock size={16} /> متابعة مجانية فورية</span>
+              <span><Award size={16} /> كفالة 6 شهور خطية</span>
               <span><Check size={16} /> أسعار شفافة تبدأ من 20 د.ك</span>
             </div>
           </div>

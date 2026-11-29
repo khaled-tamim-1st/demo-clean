@@ -114,7 +114,7 @@ export default function ContactForm({
     <div className="contact-form" dir="rtl">
       <div className="form-heading">
         <strong>حجز موعد ومعاينة مجانية</strong>
-        <span>رد فوري خلال 15 دقيقة</span>
+        <span>متابعة مجانية فورية</span>
       </div>
 
       {submitted ? (
