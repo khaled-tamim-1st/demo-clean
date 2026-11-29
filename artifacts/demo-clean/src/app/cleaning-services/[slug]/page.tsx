@@ -190,7 +190,6 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button-outline"
-                style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}
               >
                 <MessageCircle size={16} />
                 <span>استفسار فوري عبر واتساب</span>

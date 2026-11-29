@@ -145,7 +145,6 @@ export default async function AreaDetailPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button-outline"
-                style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}
               >
                 <MessageCircle size={16} />
                 <span>طلب حجز موعد عبر واتساب</span>

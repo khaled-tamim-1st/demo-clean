@@ -119,7 +119,7 @@ export default function FaqPage() {
                 <PhoneCall size={15} />
                 <span>اتصل بنا: {COMPANY_INFO.phone}</span>
               </a>
-              <Link href="/contact" className="button-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>
+              <Link href="/contact" className="button-outline">
                 <span>نموذج الاستفسار</span>
               </Link>
             </div>
