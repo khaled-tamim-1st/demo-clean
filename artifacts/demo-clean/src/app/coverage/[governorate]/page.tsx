@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `مكافحة حشرات محافظة ${gov.name}`,
+    title: gov.metaTitle || `مكافحة حشرات محافظة ${gov.name}`,
     description: gov.metaDescription,
     keywords: [
       `مكافحة حشرات ${gov.name}`,

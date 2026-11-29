@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `مكافحة حشرات ${area.name}`,
+    title: area.metaTitle || `مكافحة حشرات ${area.name}`,
     description: area.metaDescription,
     keywords: [
       `مكافحة حشرات ${area.name}`,
@@ -165,9 +165,17 @@ export default async function AreaDetailPage({ params }: Props) {
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 16px', color: '#1b3f5a' }}>
                 بروتوكول مكافحة الحشرات المعتمد في {area.name}
               </h2>
-              <p style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: 0 }}>
-                تتميز منطقة {area.name} بخصوصيتها المعمارية والسكنية ضمن محافظة {gov.name}. نوفر لسكان ومؤسسات {area.name} حلول مكافحة مبنية على طبيعة المنشآت؛ سواء كانت فللاً سكنية تتطلب حماية للحدائق والسرداب وشبكات الصرف، أو شققاً وبنايات استثمارية تحتاج لمعالجة متخصصة للبق والصراصير بدون مغادرة المكان وبأعلى درجات الكفاءة.
-              </p>
+              {area.intro && area.intro.length > 0 ? (
+                area.intro.map((para, i) => (
+                  <p key={i} style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: i === 0 ? 0 : '14px 0 0' }}>
+                    {para}
+                  </p>
+                ))
+              ) : (
+                <p style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: 0 }}>
+                  تتميز منطقة {area.name} بخصوصيتها المعمارية والسكنية ضمن محافظة {gov.name}. نوفر لسكان ومؤسسات {area.name} حلول مكافحة مبنية على طبيعة المنشآت؛ سواء كانت فللاً سكنية تتطلب حماية للحدائق والسرداب وشبكات الصرف، أو شققاً وبنايات استثمارية تحتاج لمعالجة متخصصة للبق والصراصير بدون مغادرة المكان وبأعلى درجات الكفاءة.
+                </p>
+              )}
 
               {/* Contextual Services Links */}
               <div style={{ marginTop: '24px' }}>
