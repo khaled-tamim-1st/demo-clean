@@ -307,7 +307,7 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
             >
               <span className="eyebrow">مراحل التنفيذ</span>
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 20px', color: '#1b3f5a' }}>
-                كيف ينفذ فريق ديمو كلين العمل خطوة بخطوة؟
+                كيف ينفذ ديمو كلين العمل خطوة بخطوة؟
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 {service.process.map((step) => (

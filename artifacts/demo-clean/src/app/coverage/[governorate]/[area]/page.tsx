@@ -319,7 +319,7 @@ export default async function AreaDetailPage({ params }: Props) {
                 هل تحتاج فني مكافحة في {area.name} الآن؟
               </h4>
               <p style={{ margin: '0 0 16px', fontSize: '12px', color: 'rgba(255,255,255,.8)', lineHeight: 1.8 }}>
-                الفريق المناوب في {gov.name} مستعد للتحرك فوراً والوصول خلال {area.responseTime}.
+                نستقبل طلبات {gov.name} على مدار الساعة.
               </p>
               <a
                 href={COMPANY_INFO.phoneTel}

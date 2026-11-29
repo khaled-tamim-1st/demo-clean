@@ -110,7 +110,7 @@ export default function AboutPage() {
                   <div>
                     <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>الضمان الحقيقي والالتزام:</strong>
                     <div style={{ fontSize: '12px', color: '#687771', marginTop: '2px' }}>
-                      كل خدمة تصدر معها شهادة كفالة خطية؛ وفي حال ظهور أي آفة خلال مدة الضمان نتحرك لإعادة الرش مجاناً خلال 24 ساعة.
+                      كل خدمة تشمل كفالة خطية 6 شهور؛ وعند البلاغ نحدد موعد زيارة المتابعة معك.
                     </div>
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export default function AboutPage() {
               مستعدون لحماية منزلك أو منشأتك اليوم
             </h2>
             <p style={{ color: '#677470', fontSize: '15px', maxWidth: '520px', margin: '0 auto 24px' }}>
-              تواصل مع فريقنا الفني للحصول على معاينة مجانية واقتراح خطة المعالجة المثالية مع شهادة الضمان.
+              تواصل معنا لترتيب معاينة واقتراح خطة المعالجة المناسبة.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
               <a href={COMPANY_INFO.phoneTel} className="button-primary">

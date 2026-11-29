@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'اتصل بنا | ديمو كلين لمكافحة الحشرات والتنظيف بالكويت',
-    description: 'تواصل مع فريق ديمو كلين في الكويت لحجز خدمات مكافحة الآفات والتنظيف الشامل على مدار 24 ساعة.',
+    description: 'تواصل مع ديمو كلين في الكويت لحجز خدمات مكافحة الآفات والتنظيف الشامل على مدار 24 ساعة.',
     url: 'https://democleankw.com/contact',
     type: 'website',
     images: ['/og-image.jpg'],
