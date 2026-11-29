@@ -45,7 +45,7 @@ export const defaultPricePackages: PricePackageItem[] = [
     id: 'pkg-bedbugs',
     slug: 'bedbugs',
     title: 'مكافحة بق الفراش الشاملة',
-    subtitle: 'معالجة حرارية وتبخير',
+    subtitle: 'معالجة موضعية',
     price: '35',
     unit: 'دينار كويتي (للغرفة)',
     currency: 'KWD',
@@ -55,7 +55,7 @@ export const defaultPricePackages: PricePackageItem[] = [
     status: 'active',
     warrantyMonths: 6,
     features: [
-      'معالجة بالبخار الحراري والتبخير',
+      'معالجة موضعية',
       'معالجة البق واليرقات والبيوض الدقيقة',
       'لا داعي لرمي المراتب أو تبديل الأثاث',
       'مبيدات صحة عامة',
@@ -100,7 +100,6 @@ export const defaultPricePackages: PricePackageItem[] = [
     warrantyMonths: 6,
     features: [
       'معالجة الإصابات في المنازل القائمة',
-      'معالجة تصل إلى عمق المستعمرة',
       'حماية الأبواب والمكتبات وقواطع المنازل',
       'معالجة قسائم البناء قبل صب الخرسانة',
       'كفالة 6 شهور خطية',
