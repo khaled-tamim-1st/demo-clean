@@ -120,7 +120,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 {serviceIcons[service.slug] || <ShieldCheck size={28} />}
               </div>
               <span className="eyebrow" style={{ color: '#bee58f' }}>
-                {service.badge} · كفالة معتمدة
+                {service.badge} · كفالة خطية
               </span>
             </div>
             <h1>{service.title}</h1>
@@ -128,7 +128,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
             <div className="page-header-meta">
               <span>
-                <Clock size={16} /> استجابة طوارئ خلال 30 دقيقة
+                <Clock size={16} /> مواعيد وصول حسب الجدولة
               </span>
               <span>
                 <ShieldCheck size={16} /> ضمان خطي: {service.guaranteeMonths} شهر
@@ -137,12 +137,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Sparkles size={16} /> السعر يبدأ من {service.priceStartingFrom}
               </span>
             </div>
-            
-            {/* Last Updated for E-E-A-T */}
-            <div style={{ marginTop: '16px', fontSize: '13px', color: '#687774', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <CalendarCheck size={14} />
-              <span>آخر تحديث للمحتوى والمواصفات: 1 أكتوبر 2026</span>
-            </div>
+
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '26px', flexWrap: 'wrap' }}>
               <a
@@ -304,7 +299,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
               <div>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px', color: '#b5dd84' }}>
-                  شهادة الضمان المعتمدة
+                  الكفالة الخطية
                 </h3>
                 <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.8, color: 'rgba(245,243,236,.85)' }}>
                   {service.guaranteeText}
@@ -314,7 +309,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
             {/* Service FAQs */}
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db' }}>
-              <span className="eyebrow">إجابات الخبراء</span>
+              <span className="eyebrow">أسئلة شائعة</span>
               <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '12px 0 20px', color: '#1b3f5a' }}>
                 أسئلة شائعة حول {service.title}
               </h2>

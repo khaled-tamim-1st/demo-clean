@@ -34,11 +34,11 @@ export default function KuwaitMap({ initialGovSlug, showLinkToPage = true }: Kuw
       <div className="map-top" style={{ flexWrap: 'wrap', gap: '8px', paddingBottom: '12px', borderBottom: '1px solid #e1e6db' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#559a35', boxShadow: '0 0 0 3px rgba(84, 136, 58, 0.25)' }} />
-          <strong style={{ fontSize: '15px', color: '#1b3f5a' }}>خريطة التغطية والفرق الفنية في الكويت</strong>
+          <strong style={{ fontSize: '15px', color: '#1b3f5a' }}>خريطة التغطية في الكويت</strong>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#687770' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eaf2e3', color: '#2d5236', padding: '3px 8px', borderRadius: '6px', fontWeight: 600 }}>
-            <Radio size={12} style={{ color: '#559a35' }} /> طواقم مجهزة 24 ساعة
+            <Radio size={12} style={{ color: '#559a35' }} /> خدمة 24 ساعة
           </span>
           <span style={{ direction: 'ltr', letterSpacing: '0.08em', fontWeight: 700 }}>6 GOVERNORATES</span>
         </div>
@@ -285,7 +285,7 @@ export default function KuwaitMap({ initialGovSlug, showLinkToPage = true }: Kuw
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: '#6b7972', borderTop: '1px dashed #e1e6db', paddingTop: '10px' }}>
             <ShieldCheck size={14} style={{ color: '#559a35', flex: 'none' }} />
-            <span>سيارات الرش مجهزة بكافة مبيدات وزارة الصحة ومكافحة القوارض مع الضمان.</span>
+            <span>نصل إلى منطقتك في الموعد المتفق عليه مع كفالة خطية على أعمال المكافحة.</span>
           </div>
 
           {/* Quick Direct Actions for this Governorate */}

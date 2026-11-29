@@ -286,7 +286,7 @@ export default function ContactForm({
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="── مكافحة وإبادة الحشرات ──">
+                <optgroup label="── مكافحة الحشرات ──">
                   {servicesData.map((svc) => (
                     <option key={svc.slug} value={svc.slug}>
                       {svc.title}

@@ -150,7 +150,7 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
                 {cleaningIcons[service.iconName] || <Sparkles size={28} />}
               </div>
               <span className="eyebrow" style={{ color: '#bee58f' }}>
-                {service.badge} · ضمان معتمد
+                {service.badge} · كفالة خطية
               </span>
             </div>
 
@@ -391,7 +391,7 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
             {/* FAQs */}
             {service.faqs && service.faqs.length > 0 && (
               <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db' }}>
-                <span className="eyebrow">إجابات الخبراء</span>
+                <span className="eyebrow">أسئلة شائعة</span>
                 <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '12px 0 20px', color: '#1b3f5a' }}>
                   أسئلة شائعة حول {service.title}
                 </h2>

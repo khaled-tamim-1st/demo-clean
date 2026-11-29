@@ -122,7 +122,7 @@ export default function ReviewsPage() {
               انضم إلى آلاف العملاء الراضين في الكويت
             </h3>
             <p style={{ color: '#687771', fontSize: '14px', marginBottom: '20px' }}>
-              احجز موعد المعاينة اليوم واحصل على حماية فعالة مع كفالة كتابية معتمدة.
+              احجز موعد المعاينة اليوم واحصل على كفالة خطية 6 شهور على أعمال المكافحة.
             </p>
             <Link href="/contact" className="button-primary">
               <span>طلب معاينة مجانية الآن</span>

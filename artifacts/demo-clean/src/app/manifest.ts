@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'ديمو كلين',
     short_name: 'ديمو كلين',
-    description: 'ديمو كلين لمكافحة الحشرات والقوارض في جميع محافظات الكويت. إبادة الصراصير، بق الفراش، النمل الأبيض، والقوارض.',
+    description: 'ديمو كلين لمكافحة الحشرات والقوارض في جميع محافظات الكويت. مكافحة الصراصير، بق الفراش، النمل الأبيض، والقوارض.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

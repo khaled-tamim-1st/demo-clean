@@ -172,7 +172,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
                       <ShieldCheck size={22} style={{ color: '#436d2b' }} />
                       <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1e4663' }}>
-                        الخلاصة السريعة من خبراء ديمو كلين (إجابة حاسمة وموجزة):
+                        الخلاصة السريعة من ديمو كلين:
                       </h3>
                     </div>
                     <ul style={{ margin: 0, paddingRight: '22px', lineHeight: 1.9, color: '#2b3f20' }}>
@@ -291,7 +291,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 {article.faqs && article.faqs.length > 0 && (
                   <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '2px dashed #e2e4db' }}>
                     <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#1e4663', marginBottom: '20px' }}>
-                      الأسئلة الأكثر شيوعاً وإجابات الخبراء (PAA & GEO)
+                      الأسئلة الأكثر شيوعاً وإجاباتها
                     </h2>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {article.faqs.map((faq, i) => (
@@ -327,7 +327,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     </div>
                   </div>
                   <p style={{ margin: '0', fontSize: '14px', color: '#475569', lineHeight: '1.6' }}>
-                    خبير معتمد في صحة البيئة والمكافحة المتكاملة (IPM) في دولة الكويت. يمتلك خبرة عملية واسعة في معالجة الآفات الحضرية والإنشائية ومطابقة المعايير الصارمة لوزارة الصحة الكويتية (ترخيص رقم 14620/2025).
+                    كاتب محتوى في ديمو كلين، يغطي مواضيع صحة البيئة والمكافحة المتكاملة (IPM) ومعالجة الآفات الحضرية والإنشائية في دولة الكويت.
                   </p>
                 </div>
 
@@ -376,7 +376,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                     هل تواجه هذه المشكلة في منزلك الآن؟
                   </h3>
                   <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,.8)' }}>
-                    فريق ديمو كلين يقدم لك استشارة فنية مجانية وحلول إبادة فورية بجميع محافظات الكويت.
+                    تواصل مع ديمو كلين لخدمة المكافحة بجميع محافظات الكويت.
                   </p>
                 </div>
                 <a

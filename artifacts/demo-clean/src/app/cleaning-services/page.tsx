@@ -25,7 +25,7 @@ import { COMPANY_INFO } from '@/data/company';
 
 export const metadata: Metadata = {
   title: 'خدمات التنظيف الشامل للمنازل والفلل',
-  description: 'خدمات تنظيف منازل وفلل، تنظيف بعد التشطيب، غسيل كنب وسجاد بالبخار، وتنظيف مطاعم بالكويت بأحدث المعدات الإيطالية ومواد آمنة 100%. اتصل 67088755.',
+  description: 'خدمات تنظيف منازل وفلل، تنظيف بعد التشطيب، غسيل كنب وسجاد بالبخار، وتنظيف مطاعم بالكويت بمعدات الجلي والبخار ومواد تنظيف مناسبة لكل سطح. اتصل 67088755.',
   keywords: [
     'شركة تنظيف الكويت',
     'تنظيف منازل وفلل بالكويت',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     canonical: 'https://democleankw.com/cleaning-services',
   },
   openGraph: {
-    title: 'خدمات التنظيف الشامل في الكويت | ديمو كلين للتنظيف وإبادة الحشرات',
+    title: 'خدمات التنظيف الشامل في الكويت | ديمو كلين للتنظيف ومكافحة الحشرات',
     description: 'تنظيف عميق للفلل والمنازل، غسيل كنب وسجاد، تنظيف بعد التشطيب وتنظيف المطاعم في جميع مناطق الكويت 24 ساعة.',
     url: 'https://democleankw.com/cleaning-services',
     images: ['/og-image.jpg'],
@@ -87,16 +87,16 @@ export default function CleaningServicesPage() {
         <div className="container">
           <div className="page-header-content">
             <span className="eyebrow" style={{ color: '#bee58f' }}>
-              ديمو كلين للتنظيف وإبادة الحشرات
+              ديمو كلين للتنظيف ومكافحة الحشرات
             </span>
             <h1>خدمات التنظيف الاحترافي الشامل في الكويت</h1>
             <p>
-              نقدم أعلى معايير النظافة والتعقيم للمنازل، الفلل، المفروشات، والمنشآت التجارية بجميع مناطق الكويت. نعتمد على ماكينات جلي وتلميع إيطالية، أجهزة البخار الحراري عالي الضغط، ومواد تنظيف أوروبية صديقة للبيئة وآمنة تماماً على الأطفال وكبار السن.
+              نقدم خدمات النظافة والتعقيم للمنازل، الفلل، المفروشات، والمنشآت التجارية بجميع مناطق الكويت. نعتمد على ماكينات جلي وتلميع، وأجهزة البخار الحراري عالي الضغط، ومواد تنظيف صديقة للبيئة ومناسبة للمنازل.
             </p>
             <div className="page-header-meta">
               <span><ShieldCheck size={16} /> أجهزة بخار وماكينات إيطالية متطورة</span>
-              <span><Check size={16} /> ضمان رضا 100% وإعادة تنظيف مجانية</span>
-              <span><Check size={16} /> طاقم فني مدرب متاح 24/7 بجميع المحافظات</span>
+              <span><Check size={16} /> نراجع النتيجة معك بعد الخدمة</span>
+              <span><Check size={16} /> خدمة متاحة 24/7 بجميع المحافظات</span>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@ export default function CleaningServicesPage() {
               خدمة مزدوجة: تنظيف شامل + مكافحة ورش وقائي للحشرات بخصم خاص
             </h2>
             <p style={{ fontSize: '15px', color: 'rgba(245, 244, 237, 0.85)', lineHeight: '1.9', marginBottom: '28px' }}>
-              وفّر وقتك وتكاليفك بحجز موعد واحد يجمع بين التنظيف والتعقيم العميق للفيلا أو الشقة، ورش وقائي محيطي شامل ضد الصراصير والنمل وبق الفراش مع كفالة 6 شهور رسمية معتمدة من وزارة الصحة.
+              وفّر وقتك وتكاليفك بحجز موعد واحد يجمع بين التنظيف والتعقيم العميق للفيلا أو الشقة، ورش وقائي محيطي ضد الصراصير والنمل وبق الفراش مع كفالة خطية 6 شهور على أعمال المكافحة.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
               <a href={COMPANY_INFO.phoneTel} className="button-primary" style={{ background: '#559a35', borderColor: '#559a35' }}>
@@ -258,15 +258,15 @@ export default function CleaningServicesPage() {
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><Sparkles size={30} /></div>
               <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>أجهزة إيطالية وألمانية</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                نستخدم ماكينات جلي الرخام والسيراميك ومعدات البخار عالي الضغط Kärcher و Klindex التي تضمن أعلى درجات النظافة.
+                نستخدم ماكينات جلي الرخام والسيراميك ومعدات البخار عالي الضغط Kärcher و Klindex لأعمال الجلي والغسيل العميق.
               </p>
             </div>
 
             <div style={{ padding: '24px', background: '#f8faf6', borderRadius: '10px', border: '1px solid #e1e7db' }}>
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><ShieldCheck size={30} /></div>
-              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>مواد آمنة ومعتمدة</h4>
+              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>مواد تنظيف مناسبة</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                منظفات ومعقمات مستوردة صديقة للبيئة خالية من المواد الكاوية الضارة، آمنة 100% على الأطفال وكبار السن والأثاث الفاخر.
+                منظفات ومعقمات صديقة للبيئة خالية من المواد الكاوية الضارة، مع مراعاة الأثاث الفاخر والأسطح الحساسة.
               </p>
             </div>
 

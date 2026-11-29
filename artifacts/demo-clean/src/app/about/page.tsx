@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   description: 'تعرف على ديمو كلين، شركة مكافحة الآفات والتنظيف في الكويت. كفالة 6 شهور خطية على جميع الخدمات.',
   keywords: [
     'عن ديمو كلين',
-    'شركة مكافحة حشرات معتمدة الكويت',
+    'شركة مكافحة حشرات بالكويت',
     'افضل شركة رش حشرات بالكويت',
-    'شركة مكافحة قوارض مرخصة',
+    'شركة مكافحة قوارض بالكويت',
   ],
   alternates: {
     canonical: 'https://democleankw.com/about',
@@ -120,9 +120,9 @@ export default function AboutPage() {
                     <Users size={16} />
                   </div>
                   <div>
-                    <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>طواقم فنية مؤهلة:</strong>
+                    <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>تنظيم العمل داخل المنازل:</strong>
                     <div style={{ fontSize: '12px', color: '#687771', marginTop: '2px' }}>
-                      فنيون مدربون على أعلى مستوى يلتزمون بالزي الرسمي، النظافة، وأدق تعليمات خصوصية المنازل الكويتية.
+                      نحافظ على النظافة ونحترم خصوصية المنازل الكويتية أثناء العمل.
                     </div>
                   </div>
                 </div>
@@ -133,8 +133,8 @@ export default function AboutPage() {
           {/* Trust Badges & Credentials Section for E-E-A-T */}
           <div style={{ marginBottom: '56px' }}>
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-              <span className="eyebrow">الاعتمادات والتراخيص</span>
-              <h2 className="section-heading" style={{ fontSize: '26px' }}>موثوقية مدعومة بالشهادات الرسمية</h2>
+              <span className="eyebrow">مواد العمل والسجل</span>
+              <h2 className="section-heading" style={{ fontSize: '26px' }}>ماذا نستخدم وكيف نعمل</h2>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px' }}>
               <div style={{ background: '#fff', padding: '24px', borderRadius: '10px', border: '1px solid #e1e3da', textAlign: 'center' }}>
@@ -155,7 +155,7 @@ export default function AboutPage() {
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#f1f5eb', color: '#559a35', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                   <CheckCircle2 size={24} />
                 </div>
-                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>وكلاء مبيدات عالمية</h4>
+                <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>المواد المستخدمة</h4>
                 <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم جل أدفايون الأمريكي وجل بوسيدون الكوري ومبيدات الكبسولات الدقيقة.</p>
               </div>
             </div>

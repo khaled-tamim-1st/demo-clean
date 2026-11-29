@@ -68,7 +68,7 @@ export default function HomeReviewsDynamic({ initialReviews = [] }: HomeReviewsD
           رأي عملائنا هو فخرنا وشهادتنا
         </h3>
         <p style={{ fontSize: '13px', color: '#687770', margin: '0 0 18px', lineHeight: 1.7 }}>
-          نفخر بتقديم خدمات مكافحة الحشرات لجميع مناطق الكويت بكفالة 6 شهور معتمدة. هل تعاملت معنا مؤخراً؟
+          نفخر بتقديم خدمات مكافحة الحشرات لجميع مناطق الكويت بكفالة خطية 6 شهور. هل تعاملت معنا مؤخراً؟
         </p>
         <Link href="/review" className="button-primary">
           <span>أضف تقييمك ورأيك بالخدمة</span>

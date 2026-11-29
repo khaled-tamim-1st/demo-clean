@@ -112,7 +112,7 @@ export default function ReviewSubmitPage() {
               <span style={{ fontSize: '18px', fontWeight: 900, color: '#1b3f5a', display: 'block', lineHeight: 1.1 }}>
                 ديمو كلين الكويت
               </span>
-              <small style={{ fontSize: '11px', color: '#687770' }}>مكافحة الحشرات والقوارض المعتمدة</small>
+              <small style={{ fontSize: '11px', color: '#687770' }}>مكافحة الحشرات والقوارض</small>
             </div>
           </Link>
 

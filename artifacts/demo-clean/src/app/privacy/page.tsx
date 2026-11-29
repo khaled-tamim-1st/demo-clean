@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'سياسة الخصوصية',
-  description: 'سياسة الخصوصية لشركة ديمو كلين لمكافحة الحشرات والقوارض في الكويت. تعرف على كيفية جمع وحماية بياناتك الشخصية وفق المعايير المعتمدة.',
+  description: 'سياسة الخصوصية لشركة ديمو كلين لمكافحة الحشرات والقوارض في الكويت. تعرف على كيفية جمع وحماية بياناتك الشخصية.',
   alternates: {
     canonical: 'https://democleankw.com/privacy',
   },

@@ -342,7 +342,7 @@ export default async function AreaDetailPage({ params }: Props) {
               }}
             >
               <h4 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 12px', color: '#1e4663' }}>
-                الخدمات الأكثر طلباً في {area.name}:
+                خدمات المكافحة في {area.name}:
               </h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {servicesData.slice(0, 4).map((s) => (
