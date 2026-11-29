@@ -54,7 +54,7 @@ export default function AboutPage() {
             <div className="page-header-meta">
               <span><FileText size={16} /> سجل تجاري: {COMPANY_INFO.commercialRegister}</span>
               <span><ShieldCheck size={16} /> سجل تجاري: {COMPANY_INFO.commercialRegister}</span>
-              <span><Award size={16} /> بروتوكول مكافحة متكاملة IPM</span>
+              <span><Award size={16} /> معاينة وتحديد المعالجة المناسبة</span>
               <span><Clock size={16} /> خدمة 24 ساعة لجميع المحافظات</span>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 في بيئة مناخية قاسية مثل الكويت ذات الصيف الحار جداً، تتكاثر الحشرات وتتسلل إلى المباني باحثة عن الرطوبة والبرودة. لعقود، اعتمد السوق على العمالة غير المتخصصة أو مبيدات كيميائية تقليدية ذات روائح نفاذة وأضرار تنفسية بالغة.
               </p>
               <p className="section-copy" style={{ marginTop: '12px' }}>
-                تعتمد ديمو كلين نظام المكافحة المتكاملة (IPM) وتستخدم جل أدفايون الأمريكي والمبيدات الميكروكبسولية، دون أن يضطر أفراد الأسرة إلى مغادرة منزلهم أو إفراغ خزائنهم.
+                نعاين الحالة ونحدد المعالجة المناسبة، مع إرشادات واضحة قبل الخدمة وبعدها.
               </p>
             </div>
 
@@ -142,7 +142,7 @@ export default function AboutPage() {
                   <Award size={24} />
                 </div>
                 <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>مواد المكافحة المستخدمة</h4>
-                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم جل أدفايون الأمريكي ومبيدات الكبسولات الدقيقة والبخار الحراري حسب نوع الآفة.</p>
+                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>تُحدد مادة وطريقة المكافحة حسب نوع الآفة، وتشمل المعالجة الموضعية والحرارية عند الحاجة.</p>
               </div>
               <div style={{ background: '#fff', padding: '24px', borderRadius: '10px', border: '1px solid #e1e3da', textAlign: 'center' }}>
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#f1f5eb', color: '#559a35', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
@@ -156,7 +156,7 @@ export default function AboutPage() {
                   <CheckCircle2 size={24} />
                 </div>
                 <h4 style={{ fontSize: '16px', color: '#1e4663', marginBottom: '8px' }}>المواد المستخدمة</h4>
-                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>نستخدم جل أدفايون الأمريكي وجل بوسيدون الكوري ومبيدات الكبسولات الدقيقة.</p>
+                <p style={{ fontSize: '13px', color: '#687771', margin: 0 }}>مواد مخصصة لمكافحة الآفات تُختار حسب نوع الآفة.</p>
               </div>
             </div>
           </div>

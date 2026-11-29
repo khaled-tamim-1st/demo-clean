@@ -162,7 +162,7 @@ export default async function AreaDetailPage({ params }: Props) {
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
               <span className="eyebrow">رعاية بيئية مخصصة</span>
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 16px', color: '#1b3f5a' }}>
-                بروتوكول مكافحة الحشرات المعتمد في {area.name}
+                خدمات مكافحة الحشرات في {area.name}
               </h2>
               {area.intro && area.intro.length > 0 ? (
                 area.intro.map((para, i) => (

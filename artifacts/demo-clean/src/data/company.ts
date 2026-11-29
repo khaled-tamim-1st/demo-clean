@@ -7,13 +7,11 @@ export const COMPANY_INFO = {
   phoneIntl: '+96567088755',
   phoneTel: 'tel:+96567088755',
   whatsappUrl: 'https://wa.me/96567088755',
-  licenseNumber: '14620/2025',
   commercialRegister: '532627',
   address: 'دولة الكويت - تغطية شاملة لجميع المحافظات الست',
   country: 'KW',
   workingHours: '24 ساعة طوال أيام الأسبوع',
   warrantyDuration: 'كفالة 6 شهور من تاريخ المكافحة وضمان رضا 100% لخدمات التنظيف',
   bookingMethod: 'حجز الموعد مباشرة عبر الاتصال أو الواتساب 24/7',
-  materialsApproved: 'مبيدات ألمانية وأمريكية (تمبرد إس سي، بيرميثرين، سايبر ماك، بيرجون) وجل أدفايون الأمريكي وبوسيدون الكوري ومعدات تنظيف أوروبية متطورة',
   safetyNote: 'منتجات تنظيف ومكافحة مهنية',
 } as const;

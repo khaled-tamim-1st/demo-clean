@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'الشروط والأحكام',
-  description: 'الشروط والأحكام لشركة ديمو كلين لمكافحة الحشرات والقوارض في الكويت. القواعد والضوابط المنظمة لتقديم خدماتنا وضمان الكفالة المعتمد.',
+  description: 'الشروط والأحكام لشركة ديمو كلين لمكافحة الحشرات والقوارض في الكويت. القواعد والضوابط المنظمة لتقديم خدماتنا وضمان الكفالة الخطية.',
   alternates: {
     canonical: 'https://democleankw.com/terms',
   },

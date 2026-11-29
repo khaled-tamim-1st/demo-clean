@@ -20,7 +20,7 @@ export default function FloatingCta() {
   } else if (pathname.includes('/services/preventive-spraying')) {
     message = 'مرحباً ديمو كلين، أود الاستفسار عن عقود الرش الوقائي الدوري.';
   } else if (pathname.includes('/services/disinfection')) {
-    message = 'مرحباً ديمو كلين، أود طلب خدمة التعقيم والتطهير البيئي بتقنية ULV.';
+    message = 'مرحباً ديمو كلين، أود طلب خدمة التعقيم والتطهير البيئي.';
   } else if (pathname.includes('/coverage/')) {
     message = 'مرحباً ديمو كلين، أود الاستفسار عن توفر فريق المكافحة في منطقتنا وأقرب موعد للزيارة.';
   }

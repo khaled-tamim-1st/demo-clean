@@ -240,7 +240,7 @@ export function saveArticle(article: Partial<ArticleItem>): ArticleItem {
     category: article.category || 'نصائح عامة',
     author: {
       name: article.author?.name || 'فريق ديمو كلين',
-      role: article.author?.role || 'خبراء مكافحة الآفات والصحة العامة',
+      role: article.author?.role || 'كاتب محتوى في ديمو كلين',
     },
     publishedAt: article.publishedAt || now,
     updatedAt: now,
