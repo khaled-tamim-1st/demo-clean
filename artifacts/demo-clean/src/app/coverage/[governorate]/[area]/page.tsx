@@ -126,7 +126,7 @@ export default async function AreaDetailPage({ params }: Props) {
             <div className="page-header-meta">
               <span><Clock size={16} /> سرعة الوصول لمنطقة {area.name}: {area.responseTime}</span>
               <span><ShieldCheck size={16} /> كفالة 6 شهور خطية</span>
-              <span><MapPin size={16} /> سيارات فنية قريبة من {area.landmarks[0] || 'المنطقة'}</span>
+              <span><MapPin size={16} /> نخدم منطقة {area.name}</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
@@ -160,7 +160,7 @@ export default async function AreaDetailPage({ params }: Props) {
           <div>
             {/* Area Details & Protocols */}
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
-              <span className="eyebrow">رعاية بيئية مخصصة</span>
+              <span className="eyebrow">تفاصيل المنطقة</span>
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 16px', color: '#1b3f5a' }}>
                 خدمات مكافحة الحشرات في {area.name}
               </h2>
@@ -174,6 +174,29 @@ export default async function AreaDetailPage({ params }: Props) {
                 <p style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: 0 }}>
                   تتميز منطقة {area.name} بخصوصيتها المعمارية والسكنية ضمن محافظة {gov.name}. نوفر لسكان ومؤسسات {area.name} حلول مكافحة مبنية على طبيعة المنشآت؛ سواء كانت فللاً سكنية تتطلب حماية للحدائق والسرداب وشبكات الصرف، أو شققاً وبنايات استثمارية تحتاج لمعالجة متخصصة للبق والصراصير بدون مغادرة المكان وبأعلى درجات الكفاءة.
                 </p>
+              )}
+
+              {area.sections && area.sections.map((sec, si) => (
+                <div key={si} style={{ marginTop: '26px' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 10px', color: '#1b3f5a' }}>{sec.heading}</h3>
+                  {sec.paragraphs.map((para, pi) => (
+                    <p key={pi} style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: pi === 0 ? 0 : '12px 0 0' }}>
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              ))}
+
+              {area.faq && area.faq.length > 0 && (
+                <div style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid #edf0e6' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 12px', color: '#1b3f5a' }}>أسئلة شائعة في {area.name}</h3>
+                  {area.faq.map((f, fi) => (
+                    <div key={fi} style={{ marginBottom: '14px' }}>
+                      <h4 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 6px', color: '#1e4663' }}>{f.question}</h4>
+                      <p style={{ color: '#546363', lineHeight: 2, fontSize: '14px', margin: 0 }}>{f.answer}</p>
+                    </div>
+                  ))}
+                </div>
               )}
 
               {/* Contextual Services Links */}
@@ -193,7 +216,7 @@ export default async function AreaDetailPage({ params }: Props) {
                 <div style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid #edf0e6' }}>
                   <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#1e4663', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Building size={16} style={{ color: '#559a35' }} />
-                    <span>معالم وأماكن مشمولة بخدمة الطوارئ في {area.name}:</span>
+                    <span>معالم معروفة في {area.name}:</span>
                   </h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {area.landmarks.map((landmark, i) => (
@@ -219,9 +242,9 @@ export default async function AreaDetailPage({ params }: Props) {
 
             {/* Key Features in Area */}
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
-              <span className="eyebrow">مميزات خدمتنا في {area.name}</span>
+              <span className="eyebrow">تفاصيل الخدمة في {area.name}</span>
               <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '12px 0 18px', color: '#1b3f5a' }}>
-                لماذا يفضل أهالي {area.name} ديمو كلين؟
+                ما تشمله الخدمة في {area.name}
               </h2>
               <div style={{ display: 'grid', gap: '14px' }}>
                 {area.keyFeatures.map((feat, i) => (

@@ -11,11 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Content release & major update milestones (Realistic lastmod dates)
   const siteLaunchDate = new Date('2026-10-01T08:00:00Z');
-  const servicesUpdateDate = new Date('2026-10-12T10:00:00Z');
-  const cleaningUpdateDate = new Date('2026-10-14T10:00:00Z');
-  const pricingUpdateDate = new Date('2026-10-15T12:00:00Z');
-  const coverageUpdateDate = new Date('2026-10-08T09:00:00Z');
-  const latestSiteAuditDate = new Date('2026-10-18T14:00:00Z');
+  const servicesUpdateDate = new Date('2026-11-29T16:00:00Z');
+  const cleaningUpdateDate = new Date('2026-11-29T16:00:00Z');
+  const pricingUpdateDate = new Date('2026-11-29T16:00:00Z');
+  const coverageUpdateDate = new Date('2026-11-29T16:00:00Z');
+  const latestSiteAuditDate = new Date('2026-11-29T16:00:00Z');
 
   // Static / Core routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -141,13 +141,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [defaultOgImage],
   }));
 
-  // 22 Area pages
-  const areaRoutes: MetadataRoute.Sitemap = getAllAreasWithGov().map(({ govSlug, areaSlug }) => ({
-    url: `${baseUrl}/coverage/${govSlug}/${areaSlug}`,
-    lastModified: coverageUpdateDate,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
+  // Priority district pages listed in the sitemap. The other district pages stay live and linked
+  // from /coverage and their governorate page, but are not submitted to search engines for now.
+  const priorityAreaSlugs = new Set([
+    'salmiya',
+    'hawalli-city',
+    'jabriya',
+    'farwaniya-city',
+    'khaitan',
+    'fahaheel',
+    'jahra-city',
+    'sabah-al-salem',
+  ]);
+  const rewrittenAreaSlugs = new Set(['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city']);
+  const areaRewriteDate = new Date('2026-12-01T18:00:00Z');
+  const areaRoutes: MetadataRoute.Sitemap = getAllAreasWithGov()
+    .filter(({ areaSlug }) => priorityAreaSlugs.has(areaSlug))
+    .map(({ govSlug, areaSlug }) => ({
+      url: `${baseUrl}/coverage/${govSlug}/${areaSlug}`,
+      lastModified: rewrittenAreaSlugs.has(areaSlug) ? areaRewriteDate : coverageUpdateDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }));
 
   // 5 Blog articles
   const articleRoutes: MetadataRoute.Sitemap = getLoadedArticles().map((article) => ({
