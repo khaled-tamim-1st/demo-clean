@@ -68,7 +68,7 @@ export default function ReviewsPageDynamic({ initialReviews = [] }: ReviewsPageD
           شاركنا تجربتك الأولى مع ديمو كلين
         </h3>
         <p style={{ fontSize: '14px', color: '#667770', lineHeight: 1.8, marginBottom: '22px' }}>
-          نحرص دائماً على تقديم أعلى معايير الجودة ورضا العملاء في جميع محافظات الكويت. إذا استفدت من خدماتنا، يسعدنا سماع رأيك.
+          إذا استفدت من خدماتنا، يسعدنا سماع رأيك.
         </p>
         <Link href="/review" className="button-primary">
           <span>كتابة تقييم وتجربة الآن</span>

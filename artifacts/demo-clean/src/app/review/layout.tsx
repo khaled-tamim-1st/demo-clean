@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'شاركنا تقييمك ورأيك بالخدمة',
-  description: 'شاركنا رأيك في خدمات ديمو كلين لمكافحة الحشرات والتنظيف في الكويت لنستمر في تقديم أعلى معايير الجودة والكفالة.',
+  description: 'شاركنا رأيك في خدمات ديمو كلين لمكافحة الحشرات والتنظيف في الكويت لنستمر في تحسين خدماتنا.',
   alternates: {
     canonical: 'https://democleankw.com/review',
   },

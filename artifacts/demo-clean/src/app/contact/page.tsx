@@ -63,7 +63,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="page-header-content">
             <span className="eyebrow" style={{ color: '#bee58f' }}>
-              خدمة سريعة على مدار الساعة
+              خدمة طوارئ على مدار الساعة
             </span>
             <h1>تواصل مع ديمو كلين لحجز المعاينة</h1>
             <p>

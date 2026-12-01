@@ -15,10 +15,7 @@ export interface ReviewItem {
 // No hardcoded mock reviews - purely driven by actual approved reviews
 export const reviewsData: ReviewItem[] = [];
 
-export const reviewsStats = {
-  averageRating: 4.9,
-  totalReviews: 840,
-};
+export const reviewsStats = {};
 
 export function getApprovedReviews(): ReviewItem[] {
   try {

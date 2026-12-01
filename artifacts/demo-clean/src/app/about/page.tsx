@@ -176,11 +176,11 @@ export default function AboutPage() {
           >
             <div>
               <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>6</div>
-              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>محافظات مغطاة بالكامل</div>
+              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>نخدم جميع المحافظات الست</div>
             </div>
             <div>
               <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>24/7</div>
-              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>طوارئ واستجابة سريعة</div>
+              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>طوارئ على مدار الساعة</div>
             </div>
           </div>
 

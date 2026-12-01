@@ -98,7 +98,7 @@ export default async function GovernorateDetailPage({ params }: Props) {
         <div className="container">
           <div className="page-header-content">
             <span className="eyebrow" style={{ color: '#bee58f' }}>
-              محافظة {gov.name} · استجابة سريعة
+              محافظة {gov.name} · طوارئ على مدار الساعة
             </span>
             <h1>{gov.title}</h1>
             <p>{gov.subtitle}</p>
