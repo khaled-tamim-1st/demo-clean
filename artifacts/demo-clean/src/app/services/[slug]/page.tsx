@@ -20,6 +20,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import ContactForm from '@/components/ContactForm';
 import JsonLd from '@/components/JsonLd';
 import PriorityDistricts from '@/components/PriorityDistricts';
+import RelatedGuides from '@/components/RelatedGuides';
 import { servicesData, getServiceBySlug, getAllServiceSlugs } from '@/data/services';
 import { articlesData } from '@/data/articles';
 import { COMPANY_INFO } from '@/data/company';
@@ -381,6 +382,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
 
             <PriorityDistricts />
+            <RelatedGuides />
 
             {/* Other Services */}
             <div

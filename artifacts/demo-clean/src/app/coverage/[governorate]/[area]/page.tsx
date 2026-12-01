@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ContactForm from '@/components/ContactForm';
+import RelatedGuides from '@/components/RelatedGuides';
 import JsonLd from '@/components/JsonLd';
 import {
   getGovernorateBySlug,
@@ -321,6 +322,7 @@ export default async function AreaDetailPage({ params }: Props) {
                 </div>
               </div>
             )}
+            <RelatedGuides />
           </div>
 
           {/* Sidebar */}

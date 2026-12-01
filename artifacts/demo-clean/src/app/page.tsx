@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
 import ContactForm from '@/components/ContactForm';
+import RelatedGuides from '@/components/RelatedGuides';
 import { servicesData } from '@/data/services';
 import { cleaningServicesData } from '@/data/cleaning';
 import { governoratesData } from '@/data/locations';
@@ -558,6 +559,12 @@ export default function HomePage() {
           </div>
 
           <HomeReviewsDynamic initialReviews={reviews} />
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
 
