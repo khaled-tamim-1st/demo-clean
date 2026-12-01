@@ -28,7 +28,7 @@ import RelatedGuides from '@/components/RelatedGuides';
 import { servicesData } from '@/data/services';
 import { cleaningServicesData } from '@/data/cleaning';
 import { governoratesData } from '@/data/locations';
-import { reviewsData, reviewsStats, getApprovedReviews } from '@/data/reviews';
+import { reviewsData, getApprovedReviews } from '@/data/reviews';
 import { COMPANY_INFO } from '@/data/company';
 import HomeReviewsDynamic from '@/components/HomeReviewsDynamic';
 
@@ -194,7 +194,7 @@ export default function HomePage() {
               تُحدد طريقة المعالجة بحسب فصيلة الحشرة ومرحلة الإصابة، مع إرشادات واضحة قبل الخدمة وبعدها.
             </p>
             <Link className="inline-link" href="/about">
-              <span>تعرّف على خبراتنا ومعايير الأمان</span>
+              <span>تعرّف على طريقة عملنا</span>
               <ArrowLeft size={16} />
             </Link>
           </div>

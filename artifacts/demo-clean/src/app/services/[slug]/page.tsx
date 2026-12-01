@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Clock size={16} /> مواعيد وصول حسب الجدولة
               </span>
               <span>
-                <ShieldCheck size={16} /> ضمان خطي: {service.guaranteeMonths} شهر
+                <ShieldCheck size={16} /> ضمان خطي: {service.guaranteeMonths} شهور
               </span>
               <span>
                 <Sparkles size={16} /> السعر يبدأ من {service.priceStartingFrom}
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 className="button-outline"
               >
                 <MessageCircle size={16} />
-                <span>استفسار فوري عبر واتساب</span>
+                <span>استفسار عبر واتساب</span>
               </a>
             </div>
           </div>

@@ -184,7 +184,7 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
                 className="button-outline"
               >
                 <MessageCircle size={16} />
-                <span>استفسار فوري عبر واتساب</span>
+                <span>استفسار عبر واتساب</span>
               </a>
             </div>
           </div>

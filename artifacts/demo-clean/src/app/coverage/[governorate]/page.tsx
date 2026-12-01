@@ -106,7 +106,7 @@ export default async function GovernorateDetailPage({ params }: Props) {
             <div className="page-header-meta">
               <span><Clock size={16} /> سرعة الوصول: {gov.responseTime}</span>
               <span><MapPin size={16} /> تغطية تشمل {gov.areas.length} مناطق</span>
-              <span><ShieldCheck size={16} /> سيارات فنية مجهزة 24 ساعة</span>
+              <span><ShieldCheck size={16} /> خدمة طوارئ على مدار الساعة</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>

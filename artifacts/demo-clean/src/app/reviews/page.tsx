@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Star, CheckCircle2, ShieldCheck, ArrowLeft, Quote } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
-import { reviewsData, reviewsStats, getApprovedReviews } from '@/data/reviews';
+import { reviewsData, getApprovedReviews } from '@/data/reviews';
 import ReviewsPageDynamic from '@/components/ReviewsPageDynamic';
 
 export const metadata: Metadata = {

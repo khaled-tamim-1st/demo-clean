@@ -15,8 +15,6 @@ export interface ReviewItem {
 // No hardcoded mock reviews - purely driven by actual approved reviews
 export const reviewsData: ReviewItem[] = [];
 
-export const reviewsStats = {};
-
 export function getApprovedReviews(): ReviewItem[] {
   try {
     const { getPublishedReviews } = require('@/lib/db');
