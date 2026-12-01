@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'خدمات التنظيف الشامل في الكويت | ديمو كلين للتنظيف ومكافحة الحشرات',
-    description: 'تنظيف عميق للفلل والمنازل، غسيل كنب وسجاد، تنظيف بعد التشطيب وتنظيف المطاعم في جميع مناطق الكويت 24 ساعة.',
+    description: 'تنظيف عميق للفلل والمنازل، غسيل كنب وسجاد، تنظيف بعد التشطيب وتنظيف المطاعم في جميع مناطق الكويت.',
     url: 'https://democleankw.com/cleaning-services',
     images: ['/og-image.jpg'],
   },
@@ -60,7 +60,7 @@ export default function CleaningServicesPage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'خدمات التنظيف الشامل - شركة ديمو كلين الكويت',
-    description: 'دليل خدمات التنظيف الاحترافي للمنازل والفلل والمفروشات والمنشآت التجارية في الكويت',
+    description: 'دليل خدمات التنظيف للمنازل والفلل والمفروشات والمنشآت التجارية في الكويت',
     itemListElement: cleaningServicesData.map((svc, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -89,14 +89,14 @@ export default function CleaningServicesPage() {
             <span className="eyebrow" style={{ color: '#bee58f' }}>
               ديمو كلين للتنظيف ومكافحة الحشرات
             </span>
-            <h1>خدمات التنظيف الاحترافي الشامل في الكويت</h1>
+            <h1>خدمات التنظيف الشامل في الكويت</h1>
             <p>
-              نقدم خدمات النظافة والتعقيم للمنازل، الفلل، المفروشات، والمنشآت التجارية بجميع مناطق الكويت. نعتمد على ماكينات جلي وتلميع، وأجهزة البخار الحراري عالي الضغط، ومنظفات ومطهرات.
+              نقدم خدمات النظافة والتعقيم للمنازل، الفلل، المفروشات، والمنشآت التجارية بجميع مناطق الكويت.
             </p>
             <div className="page-header-meta">
-              <span><ShieldCheck size={16} /> أجهزة بخار وماكينات إيطالية متطورة</span>
+              <span><ShieldCheck size={16} /> أجهزة بخار وماكينات جلي</span>
               <span><Check size={16} /> نراجع النتيجة معك بعد الخدمة</span>
-              <span><Check size={16} /> خدمة متاحة 24/7 بجميع المحافظات</span>
+              <span><Check size={16} /> نستقبل الطلبات على مدار الساعة بجميع المحافظات</span>
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function CleaningServicesPage() {
       <section className="section" style={{ background: '#f0f7fe' }} dir="rtl">
         <div className="container">
           <div className="section-head text-center" style={{ marginBottom: '40px' }}>
-            <span className="eyebrow">أقسام التنظيف المتخصصة</span>
+            <span className="eyebrow">أقسام التنظيف</span>
             <h2 className="section-heading">اختر خدمة التنظيف التي تناسب احتياجك</h2>
             <p className="section-copy" style={{ margin: '10px auto 0' }}>
               خدمات تنظيف دقيقة ومفصلة تغطي الفلل والشقق، الأثاث والمفروشات، وعقارات ما بعد التشطيب والمنشآت التجارية.
@@ -220,7 +220,7 @@ export default function CleaningServicesPage() {
               باقة ديمو كلين الذهبية المتكاملة
             </span>
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 800, marginBottom: '16px' }}>
-              خدمة مزدوجة: تنظيف شامل + مكافحة ورش وقائي للحشرات بخصم خاص
+              خدمة مزدوجة: تنظيف شامل + مكافحة ورش وقائي للحشرات
             </h2>
             <p style={{ fontSize: '15px', color: 'rgba(245, 244, 237, 0.85)', lineHeight: '1.9', marginBottom: '28px' }}>
               وفّر وقتك وتكاليفك بحجز موعد واحد يجمع بين التنظيف والتعقيم العميق للفيلا أو الشقة، ورش وقائي محيطي ضد الصراصير والنمل وبق الفراش مع كفالة خطية 6 شهور على أعمال المكافحة.
@@ -250,15 +250,15 @@ export default function CleaningServicesPage() {
         <div className="container">
           <div className="section-head text-center" style={{ marginBottom: '40px' }}>
             <span className="eyebrow">لماذا ديمو كلين؟</span>
-            <h2 className="section-heading">معايير احترافية تجعلنا خيارك الأول في الكويت</h2>
+            <h2 className="section-heading">معايير عمل واضحة في كل خدمة</h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
             <div style={{ padding: '24px', background: '#f8faf6', borderRadius: '10px', border: '1px solid #e1e7db' }}>
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><Sparkles size={30} /></div>
-              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>ماكينات الجلي ومعدات البخار</h4>
+              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>ماكينات الجلي وأجهزة البخار</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                نستخدم ماكينات جلي الرخام والسيراميك ومعدات البخار عالي الضغط لأعمال الجلي والغسيل العميق.
+                نستخدم ماكينات جلي الرخام والسيراميك وأجهزة البخار لأعمال الجلي والغسيل العميق.
               </p>
             </div>
 
@@ -266,7 +266,7 @@ export default function CleaningServicesPage() {
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><ShieldCheck size={30} /></div>
               <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>مواد تنظيف مناسبة</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                منظفات ومعقمات صديقة للبيئة خالية من المواد الكاوية الضارة، مع مراعاة الأثاث الفاخر والأسطح الحساسة.
+                منظفات ومطهرات مع مراعاة الأثاث والأسطح الحساسة.
               </p>
             </div>
 
@@ -274,15 +274,15 @@ export default function CleaningServicesPage() {
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><Clock size={30} /></div>
               <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>التزام دقيق بالمواعيد</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                فرق عمل مدربة ومنظمة تصلك في الموعد المحدد تماماً في أي محافظة من محافظات الكويت مع إنجاز سريع وإتقان تام.
+                فرق عمل منظمة تصلك في الموعد المحدد في أي محافظة من محافظات الكويت.
               </p>
             </div>
 
             <div style={{ padding: '24px', background: '#f8faf6', borderRadius: '10px', border: '1px solid #e1e7db' }}>
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><Star size={30} /></div>
-              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>ضمان الجودة والرضا</h4>
+              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>مراجعة النتيجة بعد الخدمة</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
-                لا نغادر الموقع حتى نتأكد من رضا العميل الكامل عن كل زاوية وغرفة، مع استعداد تام لمعالجة أي ملاحظة فوراً.
+                نراجع النتيجة معك بعد الخدمة ونستقبل ملاحظاتك على أي تفصيلة.
               </p>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function CleaningServicesPage() {
             <span className="eyebrow">حجز موعد مباشر</span>
             <h2 className="section-heading">اطلب خدمة التنظيف الآن</h2>
             <p className="section-copy" style={{ margin: '10px auto 0' }}>
-              اختر نوع التنظيف والمحافظة وسيتواصل معك مشرف الخدمة خلال دقائق لتأكيد الموعد والتفاصيل.
+              اختر نوع التنظيف والمحافظة وسيتواصل معك فريق الخدمة لتأكيد الموعد والتفاصيل.
             </p>
           </div>
           <ContactForm />
