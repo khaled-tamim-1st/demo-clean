@@ -11,7 +11,7 @@ export const COMPANY_INFO = {
   address: 'دولة الكويت - تغطية شاملة لجميع المحافظات الست',
   country: 'KW',
   workingHours: '24 ساعة طوال أيام الأسبوع',
-  warrantyDuration: 'كفالة 6 شهور من تاريخ المكافحة وضمان رضا 100% لخدمات التنظيف',
+  warrantyDuration: 'كفالة خطية 6 شهور',
   bookingMethod: 'حجز الموعد مباشرة عبر الاتصال أو الواتساب 24/7',
   safetyNote: 'منتجات تنظيف ومكافحة مهنية',
 } as const;

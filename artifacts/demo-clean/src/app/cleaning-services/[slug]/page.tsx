@@ -162,16 +162,8 @@ export default async function CleaningServiceDetailPage({ params }: Props) {
                 <Clock size={16} /> خدمة متاحة 24 ساعة
               </span>
               <span>
-                <ShieldCheck size={16} /> ضمان رضا 100%
-              </span>
-              <span>
                 <Sparkles size={16} /> السعر يبدأ من {service.priceStartingFrom}
               </span>
-            </div>
-
-            <div style={{ marginTop: '16px', fontSize: '13px', color: '#8fa595', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <CalendarCheck size={14} />
-              <span>أجهزة إيطالية وألمانية حديثة ومواد صديقة للبيئة</span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '26px', flexWrap: 'wrap' }}>

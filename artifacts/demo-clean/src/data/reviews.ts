@@ -18,8 +18,6 @@ export const reviewsData: ReviewItem[] = [];
 export const reviewsStats = {
   averageRating: 4.9,
   totalReviews: 840,
-  satisfactionRate: '99%',
-  completedJobsCount: '+5,200',
 };
 
 export function getApprovedReviews(): ReviewItem[] {

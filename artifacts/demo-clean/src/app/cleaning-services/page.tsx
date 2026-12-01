@@ -256,7 +256,7 @@ export default function CleaningServicesPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
             <div style={{ padding: '24px', background: '#f8faf6', borderRadius: '10px', border: '1px solid #e1e7db' }}>
               <div style={{ color: '#4d8030', marginBottom: '12px' }}><Sparkles size={30} /></div>
-              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>أجهزة إيطالية وألمانية</h4>
+              <h4 style={{ fontSize: '17px', fontWeight: 700, color: '#1e4663', marginBottom: '8px' }}>ماكينات الجلي ومعدات البخار</h4>
               <p style={{ fontSize: '13px', color: '#687771', lineHeight: '1.8' }}>
                 نستخدم ماكينات جلي الرخام والسيراميك ومعدات البخار عالي الضغط لأعمال الجلي والغسيل العميق.
               </p>

@@ -165,6 +165,7 @@ export default function AboutPage() {
           <div
             className="stats-four-grid"
             style={{
+              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
               background: '#1e4663',
               color: '#fff',
               padding: '40px',
@@ -174,16 +175,8 @@ export default function AboutPage() {
             }}
           >
             <div>
-              <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>+5,200</div>
-              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>منزل ومنشأة تم حمايتها</div>
-            </div>
-            <div>
               <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>6</div>
               <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>محافظات مغطاة بالكامل</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>99%</div>
-              <div style={{ fontSize: '13px', color: 'rgba(255,255,255,.8)', marginTop: '4px' }}>نسبة رضا العملاء</div>
             </div>
             <div>
               <div style={{ fontSize: '36px', fontWeight: 800, color: '#b5dd84' }}>24/7</div>

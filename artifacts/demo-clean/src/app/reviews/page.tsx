@@ -119,7 +119,7 @@ export default function ReviewsPage() {
           {/* Bottom Action */}
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
             <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#1e4663', marginBottom: '10px' }}>
-              انضم إلى آلاف العملاء الراضين في الكويت
+              شاركنا رأيك في الخدمة
             </h3>
             <p style={{ color: '#687771', fontSize: '14px', marginBottom: '20px' }}>
               احجز موعد المعاينة اليوم واحصل على كفالة خطية 6 شهور على أعمال المكافحة.
