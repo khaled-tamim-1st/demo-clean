@@ -3,6 +3,7 @@ import { cockroachesArticle } from './articles/cockroaches';
 import { termitesArticle } from './articles/termites';
 import { seasonalArticle } from './articles/seasonal';
 import { rodentsArticle } from './articles/rodents';
+import { pantryPestsArticle } from './articles/pantry';
 
 export interface ArticleFaq {
   question: string;
@@ -41,6 +42,7 @@ export const articlesData: ArticleItem[] = [
   termitesArticle,
   seasonalArticle,
   rodentsArticle,
+  pantryPestsArticle,
 ];
 
 export function getLoadedArticles(includeDrafts = false): ArticleItem[] {
