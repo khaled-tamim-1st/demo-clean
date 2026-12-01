@@ -108,7 +108,7 @@ export default function PricingPage() {
             <div className="page-header-meta">
               <span>✓ أسعار تبدأ من 20 د.ك</span>
               <span>✓ كفالة 6 شهور خطية لجميع الأعمال</span>
-              <span>✓ إرشادات واضحة قبل الخدمة وبعدها</span>
+              <span>✓ متابعة مجانية خلال فترة الكفالة</span>
             </div>
           </div>
         </div>
