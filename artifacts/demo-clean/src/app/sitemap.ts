@@ -153,7 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'jahra-city',
     'sabah-al-salem',
   ]);
-  const rewrittenAreaSlugs = new Set(['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city']);
+  const rewrittenAreaSlugs = new Set(['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city', 'khaitan', 'fahaheel', 'jahra-city', 'sabah-al-salem']);
   const areaRewriteDate = new Date('2026-12-01T18:00:00Z');
   const areaRoutes: MetadataRoute.Sitemap = getAllAreasWithGov()
     .filter(({ areaSlug }) => priorityAreaSlugs.has(areaSlug))

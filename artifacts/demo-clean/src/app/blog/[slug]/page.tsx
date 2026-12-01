@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Clock, User, Calendar, Tag, ArrowLeft, PhoneCall, ShieldCheck, Share2 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import PriorityDistricts from '@/components/PriorityDistricts';
 import { getLoadedArticles, getArticleBySlug, getAllArticleSlugs } from '@/data/articles';
 import { servicesData } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
@@ -432,6 +433,10 @@ export default async function ArticleDetailPage({ params }: Props) {
                   </div>
                 </div>
               )}
+
+              <div style={{ marginBottom: '24px' }}>
+                <PriorityDistricts />
+              </div>
 
               {/* Other Articles */}
               <div
