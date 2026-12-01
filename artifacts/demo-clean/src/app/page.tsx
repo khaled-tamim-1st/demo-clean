@@ -147,8 +147,8 @@ export default function HomePage() {
               <CircleCheck size={19} />
             </span>
             <div>
-              <strong>جل ألماني أصلي</strong>
-              <span>معالجة دقيقة تستهدف بؤرة الآفة من الجذور</span>
+              <strong>معاينة قبل المعالجة</strong>
+              <span>نعاين الحالة ونحدد المعالجة المناسبة</span>
             </div>
           </div>
           <div className="proof-item">
@@ -156,8 +156,8 @@ export default function HomePage() {
               <Leaf size={19} />
             </span>
             <div>
-              <strong>مواد قليلة الرائحة</strong>
-              <span>جل ومبيدات ميكروكبسولية للاستخدام الداخلي مع إرشادات واضحة قبل الخدمة وبعدها</span>
+              <strong>كفالة خطية 6 شهور</strong>
+              <span>مع متابعة مجانية خلال فترة الكفالة</span>
             </div>
           </div>
           <div className="proof-item">
@@ -386,8 +386,8 @@ export default function HomePage() {
               <div className="step">
                 <span className="step-number">02</span>
                 <div>
-                  <h3>المعالجة الموجهة الآمنة (Targeted Treatment)</h3>
-                  <p>استخدام المبيدات الميكروكبسولية والجل الألماني لمعالجة الحشرات من مصدرها، بمواد قليلة الرائحة وإرشادات واضحة قبل الخدمة وبعدها.</p>
+                  <h3>تنفيذ المعالجة</h3>
+                  <p>ننفذ المعالجة التي حددناها للحالة في المواضع المطلوبة.</p>
                 </div>
               </div>
               <div className="step">

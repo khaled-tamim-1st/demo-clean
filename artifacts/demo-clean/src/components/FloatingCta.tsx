@@ -10,11 +10,11 @@ export default function FloatingCta() {
 
   let message = 'مرحباً ديمو كلين، أود الاستفسار عن خدمات مكافحة الحشرات والقوارض في الكويت.';
   if (pathname.includes('/services/cockroaches')) {
-    message = 'مرحباً ديمو كلين، أود حجز خدمة مكافحة الصراصير بالجل الألماني مع الضمان.';
+    message = 'مرحباً ديمو كلين، أود حجز خدمة مكافحة الصراصير.';
   } else if (pathname.includes('/services/bedbugs')) {
-    message = 'مرحباً ديمو كلين، أود الاستفسار عن علاج بق الفراش بالحرارة والمبيدات التخصصية.';
+    message = 'مرحباً ديمو كلين، أود الاستفسار عن علاج بق الفراش.';
   } else if (pathname.includes('/services/termites')) {
-    message = 'مرحباً ديمو كلين، أود الاستفسار عن فحص وحقن النمل الأبيض والأرضة بالضمان.';
+    message = 'مرحباً ديمو كلين، أود الاستفسار عن مكافحة النمل الأبيض والأرضة.';
   } else if (pathname.includes('/services/rodents')) {
     message = 'مرحباً ديمو كلين، أود طلب خدمة مكافحة الفئران والقوارض وسد المنافذ.';
   } else if (pathname.includes('/services/preventive-spraying')) {

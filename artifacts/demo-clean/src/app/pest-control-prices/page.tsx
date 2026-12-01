@@ -65,7 +65,7 @@ export default function PricingPage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'قائمة اسعار مكافحة الحشرات في الكويت - ديمو كلين',
-    description: 'تكلفة مكافحة الحشرات والقوارض في الكويت تبدأ من 20 د.ك لجل الصراصير و35 د.ك للبق مع كفالة 6 شهور.',
+    description: 'تكلفة مكافحة الحشرات والقوارض في الكويت تبدأ من 20 د.ك للصراصير و35 د.ك للبق مع كفالة 6 شهور.',
     provider: {
       '@type': 'LocalBusiness',
       '@id': 'https://democleankw.com/#organization',

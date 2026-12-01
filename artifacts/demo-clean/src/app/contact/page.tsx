@@ -85,7 +85,7 @@ export default function ContactPage() {
               يسعدنا تلقي طلبك<br />أو استفسارك بأي وقت
             </h2>
             <p className="section-copy">
-              سواء كنت بحاجة لتدخل عاجل لـ <Link href="/services/bedbugs" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>مكافحة بق الفراش</Link> أو استشارة لحقن <Link href="/services/termites" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>النمل الأبيض</Link> أو عقد صيانة دوري لـ <Link href="/services/cockroaches" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>مكافحة الصراصير</Link>، نسعد بخدمتك في جميع <Link href="/coverage" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>محافظات ومناطق الكويت</Link>.
+              سواء كنت بحاجة لتدخل عاجل لـ <Link href="/services/bedbugs" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>مكافحة بق الفراش</Link> أو استشارة بخصوص <Link href="/services/termites" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>النمل الأبيض</Link> أو عقد صيانة دوري لـ <Link href="/services/cockroaches" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>مكافحة الصراصير</Link>، نسعد بخدمتك في جميع <Link href="/coverage" style={{ color: '#559a35', textDecoration: 'underline', fontWeight: 600 }}>محافظات ومناطق الكويت</Link>.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '32px' }}>
