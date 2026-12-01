@@ -174,7 +174,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
               <span className="eyebrow">عن الخدمة ومواصفاتها</span>
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 16px', color: '#1b3f5a' }}>
-                نظرة شاملة على بروتوكول {service.title}
+                عن خدمة {service.title}
               </h2>
               <p style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: 0 }}>
                 {service.fullDescription}
@@ -210,7 +210,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
               <span className="eyebrow">لماذا ديمو كلين؟</span>
               <h2 style={{ fontSize: '24px', fontWeight: 700, margin: '12px 0 18px', color: '#1b3f5a' }}>
-                مزايا وتفرد معالجة {service.title}
+                ما تشمله خدمة {service.title}
               </h2>
               <div style={{ display: 'grid', gap: '14px' }}>
                 {service.features.map((feat, i) => (
