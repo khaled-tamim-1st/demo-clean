@@ -49,7 +49,227 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 };
 
-const TELEGRAM_BOT_TOKEN = '8831150430:AAEBlt_dCYxXgcFRsTUgYHQ-fBXar9oEATU';
+// Telegram credentials come from Worker secrets only. Never hardcode them here.
+function telegramToken(env) {
+  return (env && env.TELEGRAM_BOT_TOKEN) || '';
+}
+
+// Dashboard auth. Credentials come from Worker secrets only, never from the repo:
+//   DASHBOARD_PASSWORD - what the operator types on the login form.
+//   DASHBOARD_TOKEN    - signs the session cookie, and authenticates scripts as a Bearer token.
+const SESSION_COOKIE = 'dc_dashboard';
+const SESSION_TTL_SECONDS = 60 * 60 * 12;
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function dashboardSecret(env) {
+  return (env && env.DASHBOARD_TOKEN) || '';
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get('cookie') || '';
+  for (const part of header.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) return part.slice(idx + 1).trim();
+  }
+  return '';
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(message));
+  return Array.from(new Uint8Array(signature))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function createSessionValue(env) {
+  const secret = dashboardSecret(env);
+  if (!secret) return '';
+  const expires = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
+  return `${expires}.${await hmacHex(secret, `dashboard:${expires}`)}`;
+}
+
+async function isSessionValid(env, value) {
+  const secret = dashboardSecret(env);
+  if (!secret || !value) return false;
+  const dot = value.indexOf('.');
+  if (dot === -1) return false;
+  const expires = Number(value.slice(0, dot));
+  if (!Number.isFinite(expires) || expires * 1000 <= Date.now()) return false;
+  return timingSafeEqual(value.slice(dot + 1), await hmacHex(secret, `dashboard:${expires}`));
+}
+
+async function isDashboardAuthorized(request, env) {
+  if (await isSessionValid(env, readCookie(request, SESSION_COOKIE))) return true;
+  const expected = dashboardSecret(env);
+  if (!expected) return false;
+  const raw = request.headers.get('authorization') || request.headers.get('x-dashboard-token') || '';
+  const provided = raw.toLowerCase().startsWith('bearer ') ? raw.slice(7).trim() : raw.trim();
+  return timingSafeEqual(provided, expected);
+}
+
+// Best-effort brute-force brake. Per-isolate, resets when the Worker restarts.
+const loginFailures = new Map();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 10;
+
+function loginBlocked(ip) {
+  const entry = loginFailures.get(ip);
+  if (!entry) return false;
+  if (Date.now() - entry.first > LOGIN_WINDOW_MS) {
+    loginFailures.delete(ip);
+    return false;
+  }
+  return entry.count >= LOGIN_MAX_FAILURES;
+}
+
+function recordLoginFailure(ip) {
+  const entry = loginFailures.get(ip);
+  if (!entry || Date.now() - entry.first > LOGIN_WINDOW_MS) {
+    loginFailures.set(ip, { first: Date.now(), count: 1 });
+    return;
+  }
+  entry.count += 1;
+}
+
+function isDashboardPath(pathname) {
+  return (
+    pathname === '/dashboard' ||
+    pathname === '/dashboard/' ||
+    pathname === '/dashboard.html' ||
+    pathname === '/dashboard.rsc' ||
+    pathname === '/dashboard.txt'
+  );
+}
+
+function sessionCookieHeader(value) {
+  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_TTL_SECONDS}`;
+}
+
+function clearedSessionCookieHeader() {
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+}
+
+function loginPage(message) {
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>تسجيل الدخول | ديمو كلين</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#1e4663 0%,#1e455e 100%);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:20px}
+  .card{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:34px 28px;box-shadow:0 20px 45px rgba(0,0,0,.25)}
+  h1{margin:0 0 6px;font-size:20px;color:#1b3f5a;text-align:center}
+  p.sub{margin:0 0 22px;font-size:13px;color:#687770;text-align:center}
+  label{display:block;font-size:13px;font-weight:700;color:#45564e;margin-bottom:8px}
+  input{width:100%;padding:12px 14px;border:1px solid #cdd6cb;border-radius:10px;font-size:15px}
+  input:focus{outline:none;border-color:#559a35;box-shadow:0 0 0 3px rgba(85,154,53,.15)}
+  button{width:100%;margin-top:16px;padding:12px;background:#296142;color:#fff;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+  .err{margin-top:14px;padding:10px 12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:13px;text-align:center}
+  .home{display:block;margin-top:20px;text-align:center;font-size:12.5px;color:#55803f;text-decoration:none}
+</style>
+</head>
+<body>
+  <form class="card" method="POST" action="/api/dashboard/login">
+    <h1>لوحة تحكم ديمو كلين</h1>
+    <p class="sub">الدخول متاح للمسؤول فقط</p>
+    <label for="password">كلمة المرور</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required autofocus />
+    <button type="submit">دخول</button>
+    ${message ? `<div class="err">${escapeHtml(message)}</div>` : ''}
+    <a class="home" href="/">العودة إلى الموقع</a>
+  </form>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      ...SECURITY_HEADERS,
+    },
+  });
+}
+
+async function handleDashboardLogin(request, env) {
+  const expected = (env && env.DASHBOARD_PASSWORD) || '';
+  if (!expected) {
+    return loginPage('لم يتم إعداد كلمة المرور على الخادم بعد.');
+  }
+
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (loginBlocked(ip)) {
+    return loginPage('محاولات دخول كثيرة خاطئة. حاول بعد ربع ساعة.');
+  }
+
+  let password = '';
+  try {
+    const contentType = request.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const body = await request.json();
+      password = String((body && body.password) || '');
+    } else {
+      const form = await request.formData();
+      password = String(form.get('password') || '');
+    }
+  } catch (err) {
+    password = '';
+  }
+
+  if (!timingSafeEqual(password, expected)) {
+    recordLoginFailure(ip);
+    return new Response(null, {
+      status: 303,
+      headers: { Location: '/dashboard?error=1', 'Cache-Control': 'no-store', ...SECURITY_HEADERS },
+    });
+  }
+
+  loginFailures.delete(ip);
+  const session = await createSessionValue(env);
+  if (!session) {
+    return loginPage('لم يتم إعداد مفتاح الجلسة على الخادم بعد.');
+  }
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: '/dashboard',
+      'Set-Cookie': sessionCookieHeader(session),
+      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
+    },
+  });
+}
+
+function handleDashboardLogout() {
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: '/dashboard',
+      'Set-Cookie': clearedSessionCookieHeader(),
+      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
+    },
+  });
+}
 const DEFAULT_TELEGRAM_CHAT_ID = '-5284629423';
 let memoryTelegramChatId = DEFAULT_TELEGRAM_CHAT_ID;
 
@@ -64,7 +284,11 @@ function escapeHtml(text) {
 
 async function sendTelegramNotification(env, htmlText, replyMarkup = null) {
   try {
-    const token = env?.TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN;
+    const token = telegramToken(env);
+    if (!token) {
+      console.warn('Telegram notification skipped: TELEGRAM_BOT_TOKEN secret is not configured');
+      return false;
+    }
     const kvChatId = await getKv(env, 'TELEGRAM_CHAT_ID', null);
     const chatId = env?.TELEGRAM_CHAT_ID || kvChatId || memoryTelegramChatId || DEFAULT_TELEGRAM_CHAT_ID;
     if (!chatId) {
@@ -130,6 +354,22 @@ async function setKv(env, key, value) {
 async function handleApi(request, url, env) {
   const { pathname, searchParams } = url;
   const method = request.method.toUpperCase();
+
+  // Login and logout are the only dashboard endpoints that work without a session.
+  if (pathname === '/api/dashboard/login' && method === 'POST') {
+    return handleDashboardLogin(request, env);
+  }
+  if (pathname === '/api/dashboard/logout') {
+    return handleDashboardLogout();
+  }
+
+  const adminPath =
+    pathname.startsWith('/api/dashboard/') ||
+    pathname === '/api/telegram/status' ||
+    pathname === '/api/telegram/sync';
+  if (adminPath && !(await isDashboardAuthorized(request, env))) {
+    return jsonResponse({ success: false, message: 'غير مصرح' }, 401);
+  }
 
   if (pathname === '/api/contact' && method === 'POST') {
     try {
@@ -683,6 +923,16 @@ async function handleApi(request, url, env) {
 
   // Telegram Webhook for Inline Buttons (Approve / Reject Reviews)
   if (pathname === '/api/telegram/webhook' && method === 'POST') {
+    const webhookSecret = (env && env.TELEGRAM_WEBHOOK_SECRET) || '';
+    if (!webhookSecret) {
+      // Fail closed: without a configured secret, anyone could post a forged
+      // callback_query and approve reviews. Nothing is processed until it is set.
+      console.warn('Telegram webhook skipped: TELEGRAM_WEBHOOK_SECRET is not configured');
+      return jsonResponse({ ok: true });
+    }
+    const gotSecret = request.headers.get('x-telegram-bot-api-secret-token') || '';
+    if (!timingSafeEqual(gotSecret, webhookSecret)) return jsonResponse({ ok: true });
+    if (!telegramToken(env)) return jsonResponse({ ok: true });
     try {
       const update = await request.json();
       if (update?.callback_query) {
@@ -705,7 +955,7 @@ async function handleApi(request, url, env) {
           }
 
           // Acknowledge callback query with toast alert in Telegram
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
+          await fetch(`https://api.telegram.org/bot${telegramToken(env)}/answerCallbackQuery`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -722,7 +972,7 @@ async function handleApi(request, url, env) {
             : '❌ <b>[تم الرفض ولم يُنشر]</b>';
           const newText = `${badge}\n\n${escapeHtml(originalText)}`;
 
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/editMessageText`, {
+          await fetch(`https://api.telegram.org/bot${telegramToken(env)}/editMessageText`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -745,7 +995,10 @@ async function handleApi(request, url, env) {
   }
 
   if (pathname === '/api/telegram/sync') {
-    const token = env?.TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN;
+    const token = telegramToken(env);
+    if (!token) {
+      return jsonResponse({ success: false, message: 'لم يتم إعداد رمز البوت على الخادم' }, 503);
+    }
     try {
       const tgRes = await fetch(`https://api.telegram.org/bot${token}/getUpdates?offset=-5`);
       const tgData = await tgRes.json();
@@ -840,7 +1093,22 @@ export default {
       return handleApi(request, url, env);
     }
 
-    // 2. Handle Next.js Image Optimization fallback
+    // 2. Dashboard pages are served only to a signed-in session; everyone else gets the login form.
+    if (isDashboardPath(url.pathname)) {
+      if (!(await isDashboardAuthorized(request, env))) {
+        return loginPage(url.searchParams.get('error') ? 'كلمة المرور غير صحيحة.' : '');
+      }
+      const pageResponse = await env.ASSETS.fetch(request);
+      const pageHeaders = new Headers(pageResponse.headers);
+      pageHeaders.set('Cache-Control', 'no-store');
+      pageHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+      for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+        pageHeaders.set(key, value);
+      }
+      return new Response(pageResponse.body, { status: pageResponse.status, headers: pageHeaders });
+    }
+
+    // 3. Handle Next.js Image Optimization fallback
     if (url.pathname === '/_next/image') {
       const imgUrl = url.searchParams.get('url');
       if (imgUrl && imgUrl.startsWith('/')) {
@@ -849,7 +1117,7 @@ export default {
       }
     }
 
-    // 3. Handle Next.js App Router RSC payload requests
+    // 4. Handle Next.js App Router RSC payload requests
     if (request.headers.get('RSC') === '1') {
       const cleanPath = url.pathname === '/' ? '/index' : url.pathname.replace(/\/$/, '');
       const rscUrl = new URL(`${cleanPath}.rsc`, url.origin);
@@ -864,7 +1132,7 @@ export default {
       }
     }
 
-    // 4. Serve static assets with security headers
+    // 5. Serve static assets with security headers
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) {

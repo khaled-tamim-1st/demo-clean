@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getArticles, saveArticle, updateArticle, deleteArticle } from '@/lib/db';
+import { dashboardAuthError } from '@/lib/api-auth';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const articles = getArticles(true);
     return NextResponse.json({ success: true, articles });
@@ -12,6 +16,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
     const { title, content, category } = body;
@@ -79,6 +86,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
     const { id, ...updates } = body;
@@ -108,6 +118,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

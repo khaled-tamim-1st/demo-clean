@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getLeads, updateLeadStatus, deleteLead } from '@/lib/db';
+import { dashboardAuthError } from '@/lib/api-auth';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const leads = getLeads();
     return NextResponse.json({ success: true, leads });
@@ -12,6 +16,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { id, status } = await request.json();
     if (!id || !status) {
@@ -29,6 +36,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

@@ -6,8 +6,12 @@ import {
   deletePricePackage,
   reorderPricePackages,
 } from '@/lib/db';
+import { dashboardAuthError } from '@/lib/api-auth';
 
 export async function GET(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const activeOnly = searchParams.get('activeOnly') === 'true';
@@ -20,6 +24,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
     const { title, price } = body;
@@ -70,6 +77,9 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const body = await request.json();
 
@@ -101,6 +111,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

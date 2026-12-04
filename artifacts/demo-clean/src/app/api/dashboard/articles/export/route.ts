@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getArticles, getArticleBySlug, type ArticleItem } from '@/lib/db';
+import { dashboardAuthError } from '@/lib/api-auth';
 
 function articleToMarkdown(article: ArticleItem): string {
   const frontmatter = [
@@ -50,6 +51,9 @@ function articleToMarkdown(article: ArticleItem): string {
 }
 
 export async function GET(request: Request) {
+  const authError = await dashboardAuthError(request);
+  if (authError) return authError;
+
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

@@ -1,6 +1,10 @@
 import https from 'https';
 
-const token = process.env.TELEGRAM_BOT_TOKEN || '8831150430:AAEBlt_dCYxXgcFRsTUgYHQ-fBXar9oEATU';
+const token = process.env.TELEGRAM_BOT_TOKEN || '';
+if (!token) {
+  console.error('TELEGRAM_BOT_TOKEN is not set. Export it in your shell before running this script.');
+  process.exit(1);
+}
 
 async function fetchJson(url) {
   return new Promise((resolve, reject) => {

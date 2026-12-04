@@ -1,4 +1,4 @@
-export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '8831150430:AAEBlt_dCYxXgcFRsTUgYHQ-fBXar9oEATU';
+export const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 export const DEFAULT_TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '-5284629423';
 
 export function escapeHtml(text?: string | number | null): string {
@@ -17,6 +17,10 @@ export async function sendTelegramAlert(
 ): Promise<boolean> {
   try {
     const token = TELEGRAM_BOT_TOKEN;
+    if (!token) {
+      console.warn('Telegram notification skipped: TELEGRAM_BOT_TOKEN is not configured');
+      return false;
+    }
     const chatId = chatIdOverride || DEFAULT_TELEGRAM_CHAT_ID;
     if (!chatId) {
       console.warn('Telegram notification skipped: TELEGRAM_CHAT_ID not configured');

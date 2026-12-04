@@ -14,17 +14,13 @@ import {
   RefreshCw,
   Search,
   Plus,
-  ArrowRight,
   ExternalLink,
   ShieldCheck,
   Building,
   Check,
   X,
   MessageCircle,
-  Lock,
   LogOut,
-  Eye,
-  EyeOff,
   BookOpen,
   FileText,
   Download,
@@ -37,15 +33,13 @@ import {
 } from 'lucide-react';
 import type { LeadItem, ReviewItem, ArticleItem } from '@/lib/db';
 
-const DASHBOARD_PASSWORD = 'Aa@12345';
-const AUTH_STORAGE_KEY = 'demo_clean_admin_authed';
+// The Worker serves this page only to a signed-in session and sets an HttpOnly
+// cookie, so every request here is authenticated by the browser itself. No
+// password or token ever exists in client-side code.
+const apiFetch = (input: string, init: RequestInit = {}) =>
+  fetch(input, { ...init, credentials: 'same-origin' });
 
 export default function DashboardPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-  const [passwordInput, setPasswordInput] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-
   const [activeTab, setActiveTab] = useState<'leads' | 'reviews' | 'articles'>('leads');
   const [leads, setLeads] = useState<LeadItem[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
@@ -116,11 +110,15 @@ export default function DashboardPage() {
     setLoading(true);
     try {
       const [leadsRes, reviewsRes, articlesRes, tgRes] = await Promise.all([
-        fetch('/api/dashboard/leads'),
-        fetch('/api/dashboard/reviews'),
-        fetch('/api/dashboard/articles'),
-        fetch('/api/telegram/status').catch(() => null),
+        apiFetch('/api/dashboard/leads'),
+        apiFetch('/api/dashboard/reviews'),
+        apiFetch('/api/dashboard/articles'),
+        apiFetch('/api/telegram/status').catch(() => null),
       ]);
+      if (leadsRes.status === 401) {
+        redirectToLogin();
+        return;
+      }
       const leadsData = await leadsRes.json();
       const reviewsData = await reviewsRes.json();
       const articlesData = await articlesRes.json();
@@ -166,7 +164,7 @@ export default function DashboardPage() {
     setSyncingTelegram(true);
     setSyncResultMsg('');
     try {
-      const res = await fetch('/api/telegram/sync');
+      const res = await apiFetch('/api/telegram/sync');
       const data = await res.json();
       if (data.success) {
         setTelegramStatus({ connected: true, chatId: data.chatId });
@@ -189,7 +187,7 @@ export default function DashboardPage() {
     }
     setSavingManualLead(true);
     try {
-      const res = await fetch('/api/dashboard/leads', {
+      const res = await apiFetch('/api/dashboard/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(manualLeadForm),
@@ -247,36 +245,26 @@ export default function DashboardPage() {
     URL.revokeObjectURL(url);
   };
 
-  // Check saved authentication on mount
+  // The Worker already checked the session before serving this page.
   useEffect(() => {
-    const isAuthed = sessionStorage.getItem(AUTH_STORAGE_KEY) === 'true';
-    setIsAuthenticated(isAuthed);
-    if (isAuthed) {
-      fetchData();
-    }
+    fetchData();
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (passwordInput === DASHBOARD_PASSWORD) {
-      sessionStorage.setItem(AUTH_STORAGE_KEY, 'true');
-      setIsAuthenticated(true);
-      setPasswordError('');
-      fetchData();
-    } else {
-      setPasswordError('كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.');
-    }
+  const redirectToLogin = () => {
+    window.location.assign('/dashboard');
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem(AUTH_STORAGE_KEY);
-    setIsAuthenticated(false);
-    setPasswordInput('');
+  const handleLogout = async () => {
+    try {
+      await apiFetch('/api/dashboard/logout', { method: 'POST' });
+    } finally {
+      window.location.assign('/dashboard');
+    }
   };
 
   const handleUpdateStatus = async (id: number | string, status: LeadItem['status']) => {
     try {
-      const res = await fetch('/api/dashboard/leads', {
+      const res = await apiFetch('/api/dashboard/leads', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status }),
@@ -310,7 +298,7 @@ export default function DashboardPage() {
       }
 
       setLeads((prev) => prev.filter((l) => String(l.id) !== String(id)));
-      await fetch(`/api/dashboard/leads?id=${id}`, { method: 'DELETE' });
+      await apiFetch(`/api/dashboard/leads?id=${id}`, { method: 'DELETE' });
     } catch (err) {
       console.error('Error deleting lead:', err);
     }
@@ -318,7 +306,7 @@ export default function DashboardPage() {
 
   const handleUpdateReviewStatus = async (id: string, status: 'approved' | 'pending' | 'rejected') => {
     try {
-      const res = await fetch('/api/dashboard/reviews', {
+      const res = await apiFetch('/api/dashboard/reviews', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status }),
@@ -343,7 +331,7 @@ export default function DashboardPage() {
   const handleDeleteReview = async (id: string) => {
     if (!confirm('هل أنت متأكد من حذف هذا التقييم؟')) return;
     try {
-      const res = await fetch(`/api/dashboard/reviews?id=${id}`, { method: 'DELETE' });
+      const res = await apiFetch(`/api/dashboard/reviews?id=${id}`, { method: 'DELETE' });
       if (res.ok) {
         setReviews((prev) => {
           const updated = prev.filter((r) => r.id !== id);
@@ -364,7 +352,7 @@ export default function DashboardPage() {
   const handleAddReview = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/dashboard/reviews', {
+      const res = await apiFetch('/api/dashboard/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newReview),
@@ -485,7 +473,7 @@ export default function DashboardPage() {
 
       if (editingArticleId) {
         // Edit existing
-        const res = await fetch('/api/dashboard/articles', {
+        const res = await apiFetch('/api/dashboard/articles', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: editingArticleId, ...payload }),
@@ -499,7 +487,7 @@ export default function DashboardPage() {
         }
       } else {
         // Create new
-        const res = await fetch('/api/dashboard/articles', {
+        const res = await apiFetch('/api/dashboard/articles', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -523,7 +511,7 @@ export default function DashboardPage() {
   const handleDeleteArticle = async (id: string, title: string) => {
     if (!confirm(`هل أنت متأكد من حذف المقال:\n"${title}"؟`)) return;
     try {
-      const res = await fetch(`/api/dashboard/articles?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const res = await apiFetch(`/api/dashboard/articles?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         setArticles((prev) => prev.filter((a) => a.id !== id && a.slug !== id));
@@ -538,7 +526,7 @@ export default function DashboardPage() {
   const handleToggleArticleStatus = async (art: ArticleItem) => {
     const newStatus = art.status === 'draft' ? 'published' : 'draft';
     try {
-      const res = await fetch('/api/dashboard/articles', {
+      const res = await apiFetch('/api/dashboard/articles', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: art.id, status: newStatus }),
@@ -552,23 +540,36 @@ export default function DashboardPage() {
     }
   };
 
-  const handleDownloadSingleArticle = (art: ArticleItem, format: 'markdown' | 'json') => {
+  const downloadWithAuth = async (url: string, filename: string) => {
+    const res = await apiFetch(url);
+    if (!res.ok) {
+      console.error('Export failed with status', res.status);
+      return;
+    }
+    const blob = await res.blob();
+    const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = `/api/dashboard/articles/export?id=${encodeURIComponent(art.id)}&format=${format}`;
-    link.download = `${art.slug}.${format === 'markdown' ? 'md' : 'json'}`;
+    link.href = objectUrl;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(objectUrl);
+  };
+
+  const handleDownloadSingleArticle = (art: ArticleItem, format: 'markdown' | 'json') => {
+    void downloadWithAuth(
+      `/api/dashboard/articles/export?id=${encodeURIComponent(art.id)}&format=${format}`,
+      `${art.slug}.${format === 'markdown' ? 'md' : 'json'}`
+    );
   };
 
   const handleBulkExportArticles = (format: 'markdown' | 'json') => {
     setDownloadingFormat(format);
-    const link = document.createElement('a');
-    link.href = `/api/dashboard/articles/export?format=${format}`;
-    link.download = `demo-clean-articles-backup.${format === 'markdown' ? 'md' : 'json'}`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    void downloadWithAuth(
+      `/api/dashboard/articles/export?format=${format}`,
+      `demo-clean-articles-backup.${format === 'markdown' ? 'md' : 'json'}`
+    );
     setTimeout(() => setDownloadingFormat(null), 1000);
   };
 
@@ -631,169 +632,6 @@ export default function DashboardPage() {
     reviews.length > 0
       ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
       : '5.0';
-
-  // While checking session
-  if (isAuthenticated === null) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#f5f7f3' }}>
-        <div style={{ color: '#687770', fontSize: '14px', fontWeight: 600 }}>جاري التحقق من الصلاحيات...</div>
-      </div>
-    );
-  }
-
-  // Password Lock Screen
-  if (!isAuthenticated) {
-    return (
-      <div
-        dir="rtl"
-        style={{
-          minHeight: '100vh',
-          display: 'grid',
-          placeItems: 'center',
-          background: 'linear-gradient(135deg, #1e4663 0%, #1e455e 100%)',
-          padding: '20px',
-        }}
-      >
-        <div
-          style={{
-            background: '#ffffff',
-            width: '100%',
-            maxWidth: '430px',
-            borderRadius: '16px',
-            padding: '36px 30px',
-            boxShadow: '0 20px 45px rgba(0,0,0,0.25)',
-            textAlign: 'center',
-          }}
-        >
-          {/* Logo / Badge */}
-          <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: '#eef5e7',
-              color: '#2a5534',
-              display: 'grid',
-              placeItems: 'center',
-              margin: '0 auto 18px',
-              boxShadow: '0 0 0 8px rgba(84, 136, 58, 0.1)',
-            }}
-          >
-            <Lock size={28} style={{ color: '#559a35' }} />
-          </div>
-
-          <h2 style={{ fontSize: '21px', fontWeight: 800, color: '#1b3f5a', margin: '0 0 8px' }}>
-            لوحة تحكم ديمو كلين
-          </h2>
-          <p style={{ margin: '0 0 24px', fontSize: '13px', color: '#6a7972', lineHeight: 1.7 }}>
-            هذه الصفحة مخصصة لإدارة الشركة فقط. يرجى إدخال كلمة المرور للمتابعة.
-          </p>
-
-          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ position: 'relative', textAlign: 'right' }}>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#3d4d46', marginBottom: '6px' }}>
-                كلمة المرور:
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  autoFocus
-                  placeholder="أدخل كلمة المرور..."
-                  value={passwordInput}
-                  onChange={(e) => {
-                    setPasswordInput(e.target.value);
-                    setPasswordError('');
-                  }}
-                  style={{
-                    width: '100%',
-                    padding: '12px 40px 12px 14px',
-                    borderRadius: '10px',
-                    border: passwordError ? '1px solid #dc2626' : '1px solid #cdd6cb',
-                    fontSize: '14px',
-                    outline: 'none',
-                    direction: 'ltr',
-                    textAlign: 'left',
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    color: '#8d9c92',
-                    cursor: 'pointer',
-                    padding: 0,
-                  }}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-
-            {passwordError && (
-              <div
-                style={{
-                  background: '#fef2f2',
-                  color: '#dc2626',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  padding: '9px 12px',
-                  borderRadius: '8px',
-                  border: '1px solid #fecaca',
-                  textAlign: 'right',
-                }}
-              >
-                {passwordError}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              style={{
-                width: '100%',
-                padding: '12px',
-                background: '#296142',
-                color: '#fff',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '14px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(32, 71, 51, 0.3)',
-                marginTop: '4px',
-              }}
-            >
-              تسجيل الدخول إلى اللوحة
-            </button>
-          </form>
-
-          <div style={{ marginTop: '22px', borderTop: '1px solid #eef1ea', paddingTop: '16px' }}>
-            <Link
-              href="/"
-              style={{
-                fontSize: '12.5px',
-                color: '#55803f',
-                textDecoration: 'none',
-                fontWeight: 600,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-            >
-              <span>العودة إلى الصفحة الرئيسية للموقع</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div dir="rtl" style={{ background: '#f5f7f3', minHeight: '100vh', padding: '30px 20px 80px' }}>
