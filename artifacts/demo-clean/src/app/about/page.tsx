@@ -111,7 +111,7 @@ export default function AboutPage() {
                   <div>
                     <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>الضمان والالتزام:</strong>
                     <div style={{ fontSize: '12px', color: '#687771', marginTop: '2px' }}>
-                      كل خدمة تشمل كفالة خطية 6 شهور؛ وعند البلاغ نحدد موعد زيارة المتابعة معك.
+                      كل خدمة مكافحة تشمل كفالة خطية 6 شهور؛ وعند البلاغ نحدد موعد زيارة المتابعة معك.
                     </div>
                   </div>
                 </div>
