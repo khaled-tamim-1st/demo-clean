@@ -16,7 +16,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { COMPANY_INFO } from '@/data/company';
 
 export const metadata: Metadata = {
-  title: 'من نحن - شركة ديمو كلين بالكويت',
+  title: 'من نحن - شركة مكافحة حشرات وتنظيف بالكويت',
   description: 'تعرف على ديمو كلين، شركة مكافحة الآفات والتنظيف في الكويت. كفالة 6 شهور خطية على جميع الخدمات.',
   keywords: [
     'عن ديمو كلين',
