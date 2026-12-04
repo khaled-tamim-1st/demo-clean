@@ -38,7 +38,7 @@ export default function ReviewsPage() {
     '@type': 'PestControl',
     '@id': 'https://democleankw.com/#organization',
     name: 'ديمو كلين لمكافحة الحشرات والقوارض',
-    telephone: '+96567088755',
+    telephone: '+96560770589',
     image: 'https://democleankw.com/demo-clean-identity.webp',
     address: {
       '@type': 'PostalAddress',

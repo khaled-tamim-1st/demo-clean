@@ -2868,7 +2868,7 @@ export default function DashboardPage() {
                     type="tel"
                     required
                     dir="ltr"
-                    placeholder="مثال: 67088755"
+                    placeholder="مثال: 60770589"
                     value={manualLeadForm.phone}
                     onChange={(e) => setManualLeadForm({ ...manualLeadForm, phone: e.target.value })}
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #d1dad0', fontSize: '13px' }}

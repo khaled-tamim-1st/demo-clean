@@ -272,7 +272,7 @@ def generate_og_whatsapp_card(master_logo):
     draw.text((text_x, 142), sub_title, font=font_headline, fill='#86efac', anchor='ra')
 
     # Accent Gold License Tag
-    lic_text = reshape_arabic("ترخيص رقم: 14620/2025  •  سجل تجاري: 532627")
+    lic_text = reshape_arabic("ترخيص رقم: 2025/14620  •  سجل تجاري: 532627")
     draw.text((text_x, 195), lic_text, font=font_sub, fill='#fcd34d', anchor='ra')
 
     # Feature List Pills (Trust Badges)
@@ -308,7 +308,7 @@ def generate_og_whatsapp_card(master_logo):
     cbdraw = ImageDraw.Draw(cta_box)
     cbdraw.rounded_rectangle([(0, 0), (cta_w - 1, cta_h - 1)], radius=18, fill=(85, 131, 60, 255), outline=(134, 239, 172, 255), width=2)
     
-    cta_text = reshape_arabic("اتصال & واتساب: 67088755 (965+)")
+    cta_text = reshape_arabic("اتصال & واتساب: 60770589 (965+)")
     cbdraw.text((cta_w // 2, cta_h // 2), cta_text, font=font_cta, fill='#ffffff', anchor='mm')
     
     og.paste(cta_box, (cta_x, cta_y), cta_box)

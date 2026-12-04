@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const cleanPhone = (phone || '').replace(/[^0-9]/g, '');
     if (!cleanPhone || cleanPhone.length < 7) {
       return NextResponse.json(
-        { success: false, message: 'يرجى إدخال رقم هاتف صحيح في الكويت (مثال: 67088755)' },
+        { success: false, message: 'يرجى إدخال رقم هاتف صحيح في الكويت (مثال: 60770589)' },
         { status: 400 }
       );
     }

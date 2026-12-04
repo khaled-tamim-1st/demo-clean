@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
                 إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، يرجى التواصل معنا عبر:
               </p>
               <ul style={{ paddingRight: '20px', marginBottom: '16px' }}>
-                <li style={{ marginBottom: '8px' }}>الهاتف: 67088755</li>
+                <li style={{ marginBottom: '8px' }}>الهاتف: 60770589</li>
                 <li style={{ marginBottom: '8px' }}>البريد الإلكتروني: info@democleankw.com</li>
               </ul>
             </div>

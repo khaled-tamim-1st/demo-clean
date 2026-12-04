@@ -103,7 +103,7 @@ const localBusinessSchema = {
   url: 'https://democleankw.com',
   logo: 'https://democleankw.com/logo.webp',
   image: 'https://democleankw.com/demo-clean-identity.webp',
-  telephone: '+96567088755',
+  telephone: '+96560770589',
   priceRange: 'KWD 20 - KWD 150',
   currenciesAccepted: 'KWD',
   paymentAccepted: 'Cash, K-Net, Credit Card',

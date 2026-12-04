@@ -107,7 +107,7 @@ export default function ContactForm({
       `• المحافظة: ${safeGov}\n` +
       (formData.notes ? `• تفاصيل الطلب: ${formData.notes}\n` : '') +
       (leadReceipt?.id ? `• رقم تتبع الطلب: #${leadReceipt.id}` : '');
-    return `https://wa.me/96567088755?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/96560770589?text=${encodeURIComponent(text)}`;
   };
 
   return (
