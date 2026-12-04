@@ -127,15 +127,9 @@ const localBusinessSchema = {
   ],
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'مدينة الكويت، شارع الشهداء، برج التجارية',
     addressLocality: 'مدينة الكويت',
     addressRegion: 'العاصمة',
     addressCountry: 'KW',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.3759,
-    longitude: 47.9774,
   },
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'محافظة العاصمة' },

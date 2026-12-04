@@ -109,7 +109,7 @@ export default function AboutPage() {
                     <Award size={16} />
                   </div>
                   <div>
-                    <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>الضمان الحقيقي والالتزام:</strong>
+                    <strong style={{ fontSize: '14px', color: '#1b3f5a' }}>الضمان والالتزام:</strong>
                     <div style={{ fontSize: '12px', color: '#687771', marginTop: '2px' }}>
                       كل خدمة تشمل كفالة خطية 6 شهور؛ وعند البلاغ نحدد موعد زيارة المتابعة معك.
                     </div>

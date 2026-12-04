@@ -160,7 +160,7 @@ export default function ReviewsPageDynamic({ initialReviews = [] }: ReviewsPageD
                   fontWeight: 600,
                 }}
               >
-                <span>تقييم موثق من الموقع</span>
+                <span>تقييم من الموقع</span>
               </div>
             )}
           </div>
@@ -184,7 +184,7 @@ export default function ReviewsPageDynamic({ initialReviews = [] }: ReviewsPageD
             <span>تاريخ الخدمة: {rev.date}</span>
             {rev.verified && (
               <span style={{ color: '#4f7d37', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <ShieldCheck size={13} /> عميل موثق
+                <ShieldCheck size={13} /> عميل
               </span>
             )}
           </div>

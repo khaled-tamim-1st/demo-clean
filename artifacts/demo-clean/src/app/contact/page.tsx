@@ -40,7 +40,6 @@ export default function ContactPage() {
       telephone: COMPANY_INFO.phoneIntl,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'مدينة الكويت، شارع الشهداء، برج التجارية',
         addressLocality: 'مدينة الكويت',
         addressRegion: 'العاصمة',
         addressCountry: 'KW',

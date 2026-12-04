@@ -549,12 +549,11 @@ export default function HomePage() {
             <div>
               <span className="eyebrow">آراء عملاء الكويت</span>
               <h2 className="section-heading">
-                ثقة مبنية على<br />
-                نتائج حقيقية وتجارب موثوقة.
+                ما يقوله عملاء ديمو كلين
               </h2>
             </div>
             <p className="section-copy">
-              تجارب حقيقية موثقة من أصحاب المنازل والشركات في محافظات الكويت بعد تنفيذ عمليات مكافحة الحشرات والقوارض.
+              تجارب من أصحاب المنازل والشركات في محافظات الكويت بعد تنفيذ عمليات مكافحة الحشرات والقوارض.
             </p>
           </div>
 
@@ -572,7 +571,7 @@ export default function HomePage() {
       <section className="section faq-section" id="faq">
         <div className="container faq-layout">
           <div>
-            <span className="eyebrow">إجابات واضحة وموثوقة</span>
+            <span className="eyebrow">إجابات واضحة</span>
             <h2 className="section-heading">
               أسئلة شائعة قد<br />
               تخطر في بالك.

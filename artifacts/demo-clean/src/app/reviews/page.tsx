@@ -8,7 +8,7 @@ import ReviewsPageDynamic from '@/components/ReviewsPageDynamic';
 
 export const metadata: Metadata = {
   title: 'آراء وتقييمات العملاء بالكويت',
-  description: 'اطلع على تقييمات وتجارب عملاء ديمو كلين الحقيقية في مكافحة الصراصير، بق الفراش، النمل الأبيض، والقوارض بمختلف محافظات الكويت.',
+  description: 'اطلع على تقييمات وتجارب عملاء ديمو كلين في مكافحة الصراصير، بق الفراش، النمل الأبيض، والقوارض بمختلف محافظات الكويت.',
   keywords: [
     'تقييمات ديمو كلين',
     'آراء شركة مكافحة حشرات الكويت',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'آراء وتقييمات عملاء ديمو كلين بالكويت',
-    description: 'اطلع على تجارب عملاء ديمو كلين الموثقة في مكافحة الحشرات والقوارض في جميع محافظات الكويت.',
+    description: 'اطلع على تجارب عملاء ديمو كلين في مكافحة الحشرات والقوارض في جميع محافظات الكويت.',
     url: 'https://democleankw.com/reviews',
     type: 'website',
     images: ['/og-image.jpg'],
@@ -42,7 +42,6 @@ export default function ReviewsPage() {
     image: 'https://democleankw.com/demo-clean-identity.webp',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'مدينة الكويت، شارع الشهداء، برج التجارية',
       addressLocality: 'مدينة الكويت',
       addressRegion: 'العاصمة',
       addressCountry: 'KW',
@@ -81,11 +80,11 @@ export default function ReviewsPage() {
         <div className="container">
           <div className="page-header-content">
             <span className="eyebrow" style={{ color: '#bee58f' }}>
-              دليل اجتماعي موثق
+              آراء العملاء
             </span>
             <h1>آراء وتقييمات عملاء ديمو كلين في الكويت</h1>
             <p>
-              نفخر بثقة آلاف الأسر وأصحاب المطاعم والشركات في محافظات الكويت الست. إليك تجارب حقيقية موثقة لخدماتنا في مكافحة الصراصير، بق الفراش، النمل الأبيض، والقوارض.
+              هذه الصفحة مخصصة لآراء عملاء ديمو كلين في مكافحة الصراصير، بق الفراش، النمل الأبيض والقوارض، في محافظات الكويت الست.
             </p>
             <div className="page-header-meta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
               <Link
