@@ -18,6 +18,7 @@ import {
   Star,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import JsonLd from '@/components/JsonLd';
 import ContactForm from '@/components/ContactForm';
 import { cleaningServicesData } from '@/data/cleaning';
@@ -300,6 +301,11 @@ export default function CleaningServicesPage() {
             </p>
           </div>
           <ContactForm />
+        </div>
+      </section>
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
     </>

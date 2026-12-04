@@ -13,6 +13,7 @@ import {
   FileText,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import { COMPANY_INFO } from '@/data/company';
 
 export const metadata: Metadata = {
@@ -211,6 +212,11 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
     </>

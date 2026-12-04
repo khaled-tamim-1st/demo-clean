@@ -13,6 +13,7 @@ import {
   Calculator,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import JsonLd from '@/components/JsonLd';
 import { COMPANY_INFO } from '@/data/company';
 import { getLoadedPrices } from '@/data/prices';
@@ -324,6 +325,11 @@ export default function PricingPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
     </>

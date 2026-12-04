@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Bug, ShieldAlert, Rat, Sparkles, CalendarCheck, ShieldCheck, Check, Clock, Award } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import RelatedGuides from '@/components/RelatedGuides';
 import { servicesData } from '@/data/services';
 
 export const metadata: Metadata = {
@@ -107,6 +108,11 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
     </>
