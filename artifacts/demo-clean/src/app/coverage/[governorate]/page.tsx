@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ContactForm from '@/components/ContactForm';
+import RelatedGuides from '@/components/RelatedGuides';
 import JsonLd from '@/components/JsonLd';
 import { governoratesData, getGovernorateBySlug, getAllGovernorateSlugs } from '@/data/locations';
 import { servicesData } from '@/data/services';
@@ -273,6 +274,11 @@ export default async function GovernorateDetailPage({ params }: Props) {
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+      <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
+        <div className="container">
+          <RelatedGuides fullWidth />
         </div>
       </section>
     </>

@@ -246,6 +246,63 @@ export default function CleaningServicesPage() {
         </div>
       </section>
 
+      {/* Service details */}
+      <section className="section" style={{ background: '#faf9f4' }} dir="rtl">
+        <div className="container">
+          <div className="section-head text-center" style={{ marginBottom: '40px' }}>
+            <span className="eyebrow">تفاصيل الخدمات</span>
+            <h2 className="section-heading">ماذا يشمل كل نوع تنظيف؟</h2>
+            <p className="section-copy" style={{ margin: '10px auto 0' }}>
+              كل خدمة لها خطواتها وموادها. هذه تفاصيل ما تشمله الخدمة في كل نوع، ومن كل بطاقة تفتح صفحة الخدمة لمعرفة الطريقة كاملة.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+            {cleaningServicesData.map((svc) => (
+              <div key={svc.slug} style={{ background: '#fff', border: '1px solid #e1e7db', borderRadius: '12px', padding: '24px' }}>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1b3f5a', margin: '0 0 6px' }}>{svc.title}</h3>
+                <p style={{ fontSize: '13px', color: '#687771', lineHeight: 1.8, margin: '0 0 14px' }}>{svc.subtitle}</p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {svc.features.slice(0, 4).map((f, i) => (
+                    <li key={i} style={{ display: 'flex', gap: '8px', fontSize: '13px', color: '#4a5b52', lineHeight: 1.6 }}>
+                      <Check size={15} color="#296142" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#296142' }}>يبدأ من {svc.priceStartingFrom}</span>
+                  <Link href={`/cleaning-services/${svc.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: '#1b3f5a', textDecoration: 'none' }}>
+                    تفاصيل الخدمة <ArrowLeft size={13} />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cleaning FAQ */}
+      <section className="section" style={{ background: '#ffffff' }} dir="rtl">
+        <div className="container" style={{ maxWidth: '860px' }}>
+          <div className="section-head text-center" style={{ marginBottom: '30px' }}>
+            <span className="eyebrow">أسئلة شائعة</span>
+            <h2 className="section-heading">أسئلة عن خدمات التنظيف</h2>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {cleaningServicesData
+              .flatMap((svc) => svc.faqs.slice(0, 2).map((f) => ({ question: f.question, answer: f.answer })))
+              .slice(0, 8)
+              .map((f, i) => (
+                <div key={i} style={{ background: '#f8faf6', border: '1px solid #e1e7db', borderRadius: '10px', padding: '18px 20px' }}>
+                  <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1b3f5a', margin: '0 0 8px' }}>{f.question}</h3>
+                  <p style={{ fontSize: '13.5px', color: '#55655d', lineHeight: 1.8, margin: 0 }}>{f.answer}</p>
+                </div>
+              ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us for Cleaning */}
       <section className="section" style={{ background: '#ffffff' }} dir="rtl">
         <div className="container">
