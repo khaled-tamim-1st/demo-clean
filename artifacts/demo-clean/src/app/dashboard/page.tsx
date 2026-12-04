@@ -51,7 +51,6 @@ export default function DashboardPage() {
   const [showAddReviewModal, setShowAddReviewModal] = useState(false);
 
   // Manual Lead & KV State
-  const [isKvActive, setIsKvActive] = useState<boolean | null>(null);
   const [telegramStatus, setTelegramStatus] = useState<{ connected: boolean; chatId: string | null } | null>(null);
   const [syncingTelegram, setSyncingTelegram] = useState(false);
   const [syncResultMsg, setSyncResultMsg] = useState('');
@@ -130,7 +129,6 @@ export default function DashboardPage() {
       }
 
       if (leadsData.success) {
-        setIsKvActive(leadsData.kvActive ?? null);
         let serverLeads: LeadItem[] = leadsData.leads || [];
         if (typeof window !== 'undefined') {
           try {
@@ -978,16 +976,9 @@ export default function DashboardPage() {
                   سجل طلبات المعاينة والاتصالات ({leads.length})
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
-                  {isKvActive ? (
-                    <span style={{ color: '#15803d', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#ecfdf5', padding: '3px 8px', borderRadius: '6px' }}>
-                      <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981' }} />
-                      قاعدة بيانات سحابية متزامنة (Cloudflare KV)
-                    </span>
-                  ) : (
-                    <span style={{ color: '#854d0e', fontWeight: 600, background: '#fef9c3', padding: '3px 8px', borderRadius: '6px' }}>
-                      ⚡ متزامن مع المتصفح والذاكرة
-                    </span>
-                  )}
+                  <span style={{ color: '#1e4663', fontWeight: 600, background: '#eef4ff', padding: '3px 8px', borderRadius: '6px' }}>
+                    طلبات الموقع تصل مباشرة إلى مجموعة تلغرام. القائمة تعرض ما حفظه سجل الخادم من الطلبات، مع نسخة محلية في هذا المتصفح.
+                  </span>
                 </div>
               </div>
 

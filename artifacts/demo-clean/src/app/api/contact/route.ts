@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const cleanPhone = (phone || '').replace(/[^0-9]/g, '');
+    const cleanPhone = String(phone || '').replace(/[^0-9]/g, '');
     if (!cleanPhone || cleanPhone.length < 7) {
       return NextResponse.json(
         { success: false, message: 'يرجى إدخال رقم هاتف صحيح في الكويت (مثال: 60770589)' },
@@ -26,18 +26,9 @@ export async function POST(request: Request) {
     const safeService = (service && typeof service === 'string' && service.trim())
       ? service.trim()
       : 'مكافحة حشرات عامة';
+    const safeNotes = typeof notes === 'string' ? notes.trim() : '';
 
-    // 1. ALWAYS save lead to database / leads.json for the Dashboard
-    const { saveLead } = await import('@/lib/db');
-    const leadRecord = saveLead({
-      name: name.trim(),
-      phone: cleanPhone,
-      governorate: safeGov,
-      service: safeService,
-      notes: notes?.trim() || '',
-    });
-
-    // 2. Send instant Telegram Notification to admin / group
+    // 1. Send the instant Telegram alert first. The group is the only durable record of a lead.
     try {
       const { sendTelegramAlert, formatLeadMessage } = await import('@/lib/telegram');
       await sendTelegramAlert(
@@ -46,7 +37,7 @@ export async function POST(request: Request) {
           phone: cleanPhone,
           governorate: safeGov,
           service: safeService,
-          notes: notes?.trim() || '',
+          notes: safeNotes,
           source: 'نموذج المعاينة بالموقع',
         })
       );
@@ -54,16 +45,21 @@ export async function POST(request: Request) {
       console.warn('Telegram alert error in contact route:', telegramErr);
     }
 
-    // 3. Also forward to backend api-server in background if reachable
-    const apiServerUrl = process.env.API_SERVER_URL || 'http://localhost:3001/api/contact';
+    // 2. Best-effort copy for the dashboard. The site runs on Cloudflare Workers, which has no
+    //    persistent disk, so this write can fail or disappear with the request. It runs after the
+    //    alert and can never block it.
+    let leadRecord: unknown = null;
     try {
-      await fetch(apiServerUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), phone: cleanPhone, governorate, service, notes }),
+      const { saveLead } = await import('@/lib/db');
+      leadRecord = saveLead({
+        name: name.trim(),
+        phone: cleanPhone,
+        governorate: safeGov,
+        service: safeService,
+        notes: safeNotes,
       });
-    } catch {
-      // Backend api-server is offline or internal; lead is already safely stored in local db
+    } catch (leadErr) {
+      console.warn('Lead copy not stored:', leadErr);
     }
 
     return NextResponse.json({
