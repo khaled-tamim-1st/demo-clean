@@ -20,6 +20,7 @@ import {
   getGovernorateBySlug,
   getAreaBySlug,
   getAllAreasWithGov,
+  isIndexableArea,
 } from '@/data/locations';
 import { servicesData } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
@@ -64,6 +65,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://democleankw.com/coverage/${area.governorateSlug}/${area.slug}`,
     },
+    // Only districts with their own written content are indexed. The rest stay live and
+    // crawlable (follow: true) but out of the index, so the thin pages do not compete
+    // with the eight real ones or with the governorate pages.
+    robots: isIndexableArea(area.slug)
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
   };
 }
 

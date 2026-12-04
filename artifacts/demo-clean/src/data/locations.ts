@@ -858,6 +858,25 @@ export function getAreaBySlug(govSlug: string, areaSlug: string): AreaItem | und
   return gov.areas.find((area) => area.slug === areaSlug);
 }
 
+// District pages that carry unique written content (intro, sections and FAQ for that area).
+// Only these are submitted to search engines; every other district page stays live and linked
+// from /coverage and its governorate page, but is served with noindex so the thin duplicates
+// do not compete with each other in search results.
+export const INDEXABLE_AREA_SLUGS = new Set<string>([
+  'salmiya',
+  'hawalli-city',
+  'jabriya',
+  'farwaniya-city',
+  'khaitan',
+  'fahaheel',
+  'jahra-city',
+  'sabah-al-salem',
+]);
+
+export function isIndexableArea(areaSlug: string): boolean {
+  return INDEXABLE_AREA_SLUGS.has(areaSlug);
+}
+
 export function getAllAreasWithGov(): { govSlug: string; areaSlug: string; area: AreaItem }[] {
   const result: { govSlug: string; areaSlug: string; area: AreaItem }[] = [];
   for (const gov of governoratesData) {

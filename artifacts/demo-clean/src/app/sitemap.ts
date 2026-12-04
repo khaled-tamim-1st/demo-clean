@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { servicesData } from '@/data/services';
 import { cleaningServicesData } from '@/data/cleaning';
-import { governoratesData, getAllAreasWithGov } from '@/data/locations';
+import { governoratesData, getAllAreasWithGov, INDEXABLE_AREA_SLUGS } from '@/data/locations';
 import { getLoadedArticles } from '@/data/articles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -142,24 +142,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Priority district pages listed in the sitemap. The other district pages stay live and linked
-  // from /coverage and their governorate page, but are not submitted to search engines for now.
-  const priorityAreaSlugs = new Set([
-    'salmiya',
-    'hawalli-city',
-    'jabriya',
-    'farwaniya-city',
-    'khaitan',
-    'fahaheel',
-    'jahra-city',
-    'sabah-al-salem',
-  ]);
-  const rewrittenAreaSlugs = new Set(['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city', 'khaitan', 'fahaheel', 'jahra-city', 'sabah-al-salem']);
+  // from /coverage and their governorate page, but are served with noindex and are not submitted
+  // to search engines for now.
   const areaRewriteDate = new Date('2026-12-01T18:00:00Z');
   const areaRoutes: MetadataRoute.Sitemap = getAllAreasWithGov()
-    .filter(({ areaSlug }) => priorityAreaSlugs.has(areaSlug))
+    .filter(({ areaSlug }) => INDEXABLE_AREA_SLUGS.has(areaSlug))
     .map(({ govSlug, areaSlug }) => ({
       url: `${baseUrl}/coverage/${govSlug}/${areaSlug}`,
-      lastModified: rewrittenAreaSlugs.has(areaSlug) ? areaRewriteDate : coverageUpdateDate,
+      lastModified: areaRewriteDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     }));
