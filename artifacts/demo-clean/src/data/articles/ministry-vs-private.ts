@@ -38,9 +38,9 @@ export const ministryVsPrivateArticle: ArticleItem = {
     "### هل أحتاج شركة إذا كانت الإصابة بسيطة؟",
     "ليس بالضرورة. إذا كانت الإصابة محدودة في نوع من قائمة الخدمة الحكومية، فالبلاغ الرسمي خطوة أولى معقولة. أما إذا تكرر الظهور بعد المعالجة، فمعاينة تحدد مصدر الإصابة أنفع من تكرار البلاغ.",
     "## المصادر",
-    "- البوابة الإلكترونية الرسمية لدولة الكويت، مكافحة الحشرات الطبية والقوارض: [الرابط](https://e.gov.kw/sites/kgoarabic/Pages/Services/MOH/PestControl.aspx)",
-    "- البوابة الإلكترونية الرسمية لدولة الكويت، إصدار ترخيص مزاولة أعمال مكافحة آفات للشركات الأهلية: [الرابط](https://e.gov.kw/sites/kgoarabic/Pages/Services/MOH/LicensePestsControlCompany.aspx)",
-    "- وكالة حماية البيئة الأمريكية، مكافحة بق الفراش باستخدام الإدارة المتكاملة للآفات: [الرابط](https://www.epa.gov/bedbugs/controlling-bed-bugs-using-integrated-pest-management-ipm)"
+    "- البوابة الإلكترونية الرسمية لدولة الكويت، مكافحة الحشرات الطبية والقوارض: [e.gov.kw](https://e.gov.kw/sites/kgoarabic/Pages/Services/MOH/PestControl.aspx)",
+    "- البوابة الإلكترونية الرسمية لدولة الكويت، إصدار ترخيص مزاولة أعمال مكافحة آفات للشركات الأهلية: [e.gov.kw](https://e.gov.kw/sites/kgoarabic/Pages/Services/MOH/LicensePestsControlCompany.aspx)",
+    "- وكالة حماية البيئة الأمريكية، مكافحة بق الفراش باستخدام الإدارة المتكاملة للآفات: [epa.gov](https://www.epa.gov/bedbugs/controlling-bed-bugs-using-integrated-pest-management-ipm)"
   ],
   "category": "دليل الآفات",
   "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },

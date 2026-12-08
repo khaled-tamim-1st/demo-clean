@@ -58,7 +58,8 @@ export const seasonalArticle: ArticleItem = {
   "relatedServices": [
     "preventive-spraying",
     "cockroaches",
-    "rodents"
+    "rodents",
+    "gecko-control"
   ],
   "metaTitle": "حشرات الصيف في الكويت: أسباب دخولها المنازل والوقاية",
   "metaDescription": "لماذا تدخل الحشرات والعقارب المنازل في الطقس الحار والجاف، وما خطوات الوقاية: سدّ الشقوق، تقليل الرطوبة والإضاءة وتنظيف محيط المنزل.",
