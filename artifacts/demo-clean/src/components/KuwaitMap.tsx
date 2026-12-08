@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { governoratesData, GovernorateItem } from '@/data/locations';
 import { COMPANY_INFO } from '@/data/company';
+import { isLiveArea } from '@/data/locations';
 
 interface KuwaitMapProps {
   initialGovSlug?: string;
@@ -353,7 +354,7 @@ export default function KuwaitMap({ initialGovSlug, showLinkToPage = true }: Kuw
 
         {/* Clickable Area Chips */}
         <div className="areas-chips-grid">
-          {selectedGov.areas.map((area) => (
+          {selectedGov.areas.filter((a) => isLiveArea(a.slug)).map((area) => (
             <Link
               key={area.slug}
               href={`/coverage/${selectedGov.slug}/${area.slug}`}

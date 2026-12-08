@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MapPin, Clock, ArrowLeft, ShieldCheck, Check } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { governoratesData } from '@/data/locations';
+import { governoratesData, formatAreaCount } from '@/data/locations';
+import { isLiveArea } from '@/data/locations';
 
 export const metadata: Metadata = {
   title: 'مناطق تغطية مكافحة الحشرات بالكويت',
@@ -127,7 +128,7 @@ export default function CoveragePage() {
                     المناطق والضواحي المشمولة:
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {gov.areas.map((area) => (
+                    {gov.areas.filter((a) => isLiveArea(a.slug)).map((area) => (
                       <Link
                         key={area.slug}
                         href={`/coverage/${gov.slug}/${area.slug}`}
@@ -147,7 +148,7 @@ export default function CoveragePage() {
                 </div>
 
                 <div style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid #edf0e6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '12px', color: '#7a8581' }}>{gov.areas.length} مناطق رئيسية</span>
+                  <span style={{ fontSize: '12px', color: '#7a8581' }}>{formatAreaCount(gov.areas.filter((a) => isLiveArea(a.slug)).length)}</span>
                   <Link
                     href={`/coverage/${gov.slug}`}
                     className="service-arrow"

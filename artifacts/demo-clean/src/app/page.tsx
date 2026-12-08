@@ -31,6 +31,7 @@ import { governoratesData } from '@/data/locations';
 import { reviewsData, getApprovedReviews } from '@/data/reviews';
 import { COMPANY_INFO } from '@/data/company';
 import HomeReviewsDynamic from '@/components/HomeReviewsDynamic';
+import { isLiveArea } from '@/data/locations';
 
 export const metadata: Metadata = {
   title: {
@@ -485,7 +486,7 @@ export default function HomePage() {
                     المناطق المخدومة ({gov.areas.length} مناطق):
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {gov.areas.map((area) => (
+                    {gov.areas.filter((a) => isLiveArea(a.slug)).map((area) => (
                       <Link
                         key={area.slug}
                         href={`/coverage/${gov.slug}/${area.slug}`}

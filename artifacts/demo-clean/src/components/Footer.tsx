@@ -2,8 +2,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Leaf, PhoneCall, ArrowUp, ShieldCheck, Clock, MapPin, MessageCircle, FileText, CheckCircle2 } from 'lucide-react';
 import { servicesData } from '@/data/services';
-import { governoratesData } from '@/data/locations';
+import { governoratesData, formatAreaCount } from '@/data/locations';
 import { COMPANY_INFO } from '@/data/company';
+import { isLiveArea } from '@/data/locations';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -73,7 +74,7 @@ export default function Footer() {
             <ul>
               {governoratesData.map((gov) => (
                 <li key={gov.slug}>
-                  <Link href={`/coverage/${gov.slug}`}>{gov.name} ({gov.areas.length} مناطق)</Link>
+                  <Link href={`/coverage/${gov.slug}`}>{gov.name} ({formatAreaCount(gov.areas.filter((a) => isLiveArea(a.slug)).length)})</Link>
                 </li>
               ))}
               <li>

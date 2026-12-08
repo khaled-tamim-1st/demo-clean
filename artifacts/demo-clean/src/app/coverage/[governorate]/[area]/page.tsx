@@ -21,6 +21,7 @@ import {
   getAreaBySlug,
   getAllAreasWithGov,
   isIndexableArea,
+  isLiveArea,
 } from '@/data/locations';
 import { servicesData } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
@@ -63,7 +64,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: ['/og-image.jpg'],
     },
     alternates: {
-      canonical: `https://democleankw.com/coverage/${area.governorateSlug}/${area.slug}`,
+      // Removed areas 301 to the governorate page, so the canonical points there too.
+      canonical: isLiveArea(area.slug)
+        ? `https://democleankw.com/coverage/${area.governorateSlug}/${area.slug}`
+        : `https://democleankw.com/coverage/${area.governorateSlug}`,
     },
     // Only districts with their own written content are indexed. The rest stay live and
     // crawlable (follow: true) but out of the index, so the thin pages do not compete
@@ -108,7 +112,7 @@ export default async function AreaDetailPage({ params }: Props) {
     url: `https://democleankw.com/coverage/${gov.slug}/${area.slug}`,
   };
 
-  const otherAreasInGov = gov.areas.filter((a) => a.slug !== area.slug);
+  const otherAreasInGov = gov.areas.filter((a) => a.slug !== area.slug && isLiveArea(a.slug));
 
   return (
     <>
@@ -211,13 +215,37 @@ export default async function AreaDetailPage({ params }: Props) {
               <div style={{ marginTop: '24px' }}>
                 <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', color: '#1b3f5a' }}>أهم خدماتنا المتاحة لمنطقة {area.name}:</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                  {servicesData.slice(0, 5).map((s) => (
+                  {(area.serviceLinks && area.serviceLinks.length > 0
+                    ? servicesData.filter((s) => area.serviceLinks!.includes(s.slug))
+                    : servicesData.slice(0, 5)
+                  ).map((s) => (
                     <Link key={s.slug} href={`/services/${s.slug}`} style={{ background: '#f5f7f2', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', color: '#385527', textDecoration: 'none', border: '1px solid #dce4d3', fontWeight: 600 }}>
                       {s.title}
                     </Link>
                   ))}
                 </div>
               </div>
+
+              {area.guideSlug && (
+                <div style={{ marginTop: '24px' }}>
+                  <RelatedGuides slugs={[area.guideSlug]} title={`اقرأ أيضاً عن ${area.name}`} />
+                </div>
+              )}
+
+              {area.sources && area.sources.length > 0 && (
+                <div style={{ marginTop: '24px', paddingTop: '18px', borderTop: '1px solid #edf0e6' }}>
+                  <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 10px', color: '#1e4663' }}>مصادر معلومات {area.name}:</h3>
+                  <ul style={{ margin: 0, padding: '0 18px 0 0', color: '#546363', lineHeight: 2, fontSize: '13px' }}>
+                    {area.sources.map((src, i) => (
+                      <li key={i} style={{ marginBottom: '6px' }}>
+                        <a href={src.url} target="_blank" rel="noopener" style={{ color: '#436d2b', textDecoration: 'underline' }}>
+                          {src.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Landmarks Served */}
               {area.landmarks.length > 0 && (
@@ -327,6 +355,21 @@ export default async function AreaDetailPage({ params }: Props) {
                     </Link>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {otherAreasInGov.length === 0 && (
+              <div style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid #edf0e6' }}>
+                <span className="eyebrow">تغطية المحافظة</span>
+                <p style={{ color: '#546363', lineHeight: 2, fontSize: '14px', margin: '10px 0 12px' }}>
+                  نغطي مناطق أخرى في محافظة {gov.name}. تفاصيل التغطية كاملة في صفحة المحافظة.
+                </p>
+                <Link
+                  href={`/coverage/${gov.slug}`}
+                  style={{ fontSize: '13px', fontWeight: 600, color: '#436d2b', textDecoration: 'underline' }}
+                >
+                  صفحة محافظة {gov.name}
+                </Link>
               </div>
             )}
           </div>

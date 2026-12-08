@@ -49,6 +49,21 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 };
 
+// Removed area pages: 301 to the governorate page. Keep in sync with REDIRECTED_AREA_SLUGS in src/data/locations.ts.
+const AREA_REDIRECTS = {
+  '/coverage/capital/sharq': '/coverage/capital',
+  '/coverage/capital/rawda': '/coverage/capital',
+  '/coverage/capital/shuwaikh': '/coverage/capital',
+  '/coverage/farwaniya/ardiya': '/coverage/farwaniya',
+  '/coverage/farwaniya/andalus': '/coverage/farwaniya',
+  '/coverage/mubarak-al-kabeer/adan': '/coverage/mubarak-al-kabeer',
+  '/coverage/ahmadi/mahboula': '/coverage/ahmadi',
+  '/coverage/ahmadi/sabah-al-ahmad': '/coverage/ahmadi',
+  '/coverage/ahmadi/wafra-khiran': '/coverage/ahmadi',
+  '/coverage/jahra/saad-al-abdullah': '/coverage/jahra',
+  '/coverage/jahra/abdali-kabd': '/coverage/jahra',
+};
+
 // Telegram credentials come from Worker secrets only. Never hardcode them here.
 function telegramToken(env) {
   return (env && env.TELEGRAM_BOT_TOKEN) || '';
@@ -1085,6 +1100,14 @@ export default {
     // Canonical redirect for legacy /coverage/al-asimah -> /coverage/capital
     if (url.pathname === '/coverage/al-asimah' || url.pathname === '/coverage/al-asimah/') {
       url.pathname = '/coverage/capital';
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // Area pages removed from the site: 301 to their governorate page.
+    const areaTarget = AREA_REDIRECTS[url.pathname.replace(/\/$/, '')];
+    if (areaTarget) {
+      url.pathname = areaTarget;
+      url.search = '';
       return Response.redirect(url.toString(), 301);
     }
 

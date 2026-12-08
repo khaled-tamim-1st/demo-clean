@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getAllAreasWithGov } from '@/data/locations';
 
-const SLUGS = ['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city', 'khaitan', 'fahaheel', 'jahra-city', 'sabah-al-salem'];
+const SLUGS = ['salmiya', 'hawalli-city', 'jabriya', 'farwaniya-city', 'khaitan', 'fahaheel', 'jahra-city', 'sabah-al-salem', 'kaifan', 'qurain'];
 
 export default function PriorityDistricts() {
   const items = getAllAreasWithGov().filter((x) => SLUGS.includes(x.areaSlug));

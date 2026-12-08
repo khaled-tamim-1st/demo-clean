@@ -25,6 +25,17 @@ const nextConfig = {
         destination: '/coverage/capital',
         permanent: true,
       },
+      { source: '/coverage/capital/sharq', destination: '/coverage/capital', permanent: true },
+      { source: '/coverage/capital/rawda', destination: '/coverage/capital', permanent: true },
+      { source: '/coverage/capital/shuwaikh', destination: '/coverage/capital', permanent: true },
+      { source: '/coverage/farwaniya/ardiya', destination: '/coverage/farwaniya', permanent: true },
+      { source: '/coverage/farwaniya/andalus', destination: '/coverage/farwaniya', permanent: true },
+      { source: '/coverage/mubarak-al-kabeer/adan', destination: '/coverage/mubarak-al-kabeer', permanent: true },
+      { source: '/coverage/ahmadi/mahboula', destination: '/coverage/ahmadi', permanent: true },
+      { source: '/coverage/ahmadi/sabah-al-ahmad', destination: '/coverage/ahmadi', permanent: true },
+      { source: '/coverage/ahmadi/wafra-khiran', destination: '/coverage/ahmadi', permanent: true },
+      { source: '/coverage/jahra/saad-al-abdullah', destination: '/coverage/jahra', permanent: true },
+      { source: '/coverage/jahra/abdali-kabd', destination: '/coverage/jahra', permanent: true },
     ];
   },
   async headers() {

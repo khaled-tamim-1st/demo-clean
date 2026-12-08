@@ -15,9 +15,10 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ContactForm from '@/components/ContactForm';
 import RelatedGuides from '@/components/RelatedGuides';
 import JsonLd from '@/components/JsonLd';
-import { governoratesData, getGovernorateBySlug, getAllGovernorateSlugs } from '@/data/locations';
+import { governoratesData, getGovernorateBySlug, getAllGovernorateSlugs, formatAreaCount } from '@/data/locations';
 import { servicesData } from '@/data/services';
 import { COMPANY_INFO } from '@/data/company';
+import { isLiveArea } from '@/data/locations';
 
 interface Props {
   params: Promise<{ governorate: string }>;
@@ -106,7 +107,7 @@ export default async function GovernorateDetailPage({ params }: Props) {
 
             <div className="page-header-meta">
               <span><Clock size={16} /> سرعة الوصول: {gov.responseTime}</span>
-              <span><MapPin size={16} /> تغطية تشمل {gov.areas.length} مناطق</span>
+              <span><MapPin size={16} /> تغطية تشمل {formatAreaCount(gov.areas.filter((a) => isLiveArea(a.slug)).length)}</span>
               <span><ShieldCheck size={16} /> خدمة طوارئ على مدار الساعة</span>
             </div>
 
@@ -192,7 +193,7 @@ export default async function GovernorateDetailPage({ params }: Props) {
               </h2>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-                {gov.areas.map((area) => (
+                {gov.areas.filter((a) => isLiveArea(a.slug)).map((area) => (
                   <div
                     key={area.slug}
                     style={{
