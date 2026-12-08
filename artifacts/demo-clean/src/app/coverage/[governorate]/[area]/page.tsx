@@ -329,7 +329,6 @@ export default async function AreaDetailPage({ params }: Props) {
                 </div>
               </div>
             )}
-            <RelatedGuides />
           </div>
 
           {/* Sidebar */}

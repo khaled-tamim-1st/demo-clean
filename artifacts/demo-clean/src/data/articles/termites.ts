@@ -48,10 +48,7 @@ export const termitesArticle: ArticleItem = {
     "- جامعة ولاية نورث كارولاينا: [Termite Swarmers - What Do They Mean for You?](https://content.ces.ncsu.edu/termite-swarmers-what-do-they-mean-for-you)"
   ],
   "category": "إرشادات هندسية",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-10-11",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 5,

@@ -46,10 +46,7 @@ export const cockroachesArticle: ArticleItem = {
     "- جامعة ولاية نورث كارولاينا، منشورات الإرشاد: [German Cockroach Surveillance and Management](https://content.ces.ncsu.edu/german-cockroach-surveillance-management)"
   ],
   "category": "مكافحة المطابخ",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-10-11",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 8,

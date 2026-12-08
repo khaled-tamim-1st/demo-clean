@@ -51,10 +51,7 @@ export const pantryPestsArticle: ArticleItem = {
     "- وكالة فحص الأغذية الكندية: [Live insects in packaged food](https://inspection.canada.ca/en/food-safety-consumers/fact-sheets/specific-products-and-risks/commonly-occurring-issues-food/live-insects-packaged-food)"
   ],
   "category": "حشرات المخزن",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-12-01",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 6,

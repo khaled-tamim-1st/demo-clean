@@ -216,7 +216,7 @@ export default function AboutPage() {
       </section>
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['ministry-pest-control-or-private-company-kuwait', 'complete-guide-bedbugs-kuwait']} />
         </div>
       </section>
     </>

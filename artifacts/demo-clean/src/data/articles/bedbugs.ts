@@ -60,10 +60,7 @@ export const bedbugsArticle: ArticleItem = {
     "- جامعة مينيسوتا، قسم الإرشاد: [Bed bug prevention and control in the home](https://extension.umn.edu/garden-and-home/home-maintenance/household-insects/bed-bugs/bed-bug-prevention-and-control-in-the-home)"
   ],
   "category": "دليل الآفات",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-10-11",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 9,
@@ -79,6 +76,12 @@ export const bedbugsArticle: ArticleItem = {
     "disinfection",
     "preventive-spraying"
   ],
+  "sources": [
+  {
+    "title": "US EPA — Controlling Bed Bugs Using Integrated Pest Management (IPM)",
+    "url": "https://www.epa.gov/bedbugs/controlling-bed-bugs-using-integrated-pest-management-ipm"
+  }
+],
   "metaTitle": "كيف أتخلص من بق الفراش في الكويت: العلامات والعلاج",
   "metaDescription": "كيف تتأكد أنه بق فراش، وأين يختبئ، وماذا تفعل أولاً، وكيف تتم المعالجة المهنية وكيف تعرف أنها نجحت. دليل مبني على مصادر EPA وجامعة مينيسوتا.",
   "quickSummary": [

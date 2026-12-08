@@ -563,7 +563,7 @@ export default function HomePage() {
 
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['ministry-pest-control-or-private-company-kuwait', 'complete-guide-bedbugs-kuwait', 'termites-protection-kuwait-homes']} />
         </div>
       </section>
 

@@ -44,10 +44,7 @@ export const seasonalArticle: ArticleItem = {
     "- جامعة مينيسوتا، الإرشاد: [Cockroaches](https://extension.umn.edu/garden-and-home/home-maintenance/household-insects/cockroaches)"
   ],
   "category": "الوقاية الموسمية",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-10-11",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 6,

@@ -278,7 +278,7 @@ export default async function GovernorateDetailPage({ params }: Props) {
       </section>
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['seasonal-pest-control-kuwait-summer', 'rodents-prevention-villas-chalets']} />
         </div>
       </section>
     </>

@@ -65,10 +65,7 @@ export const rodentsArticle: ArticleItem = {
     "- EPA: [Identify and Prevent Rodent Infestations](https://www.epa.gov/rodenticides/identify-and-prevent-rodent-infestations)"
   ],
   "category": "مكافحة القوارض",
-  "author": {
-    "name": "ديمو كلين",
-    "role": "إرشادات للمنازل"
-  },
+  "author": { "name": "فريق ديمو كلين", "role": "محتوى تحريري" },
   "publishedAt": "2026-10-11",
   "updatedAt": "2026-12-01",
   "readingTimeMinutes": 7,

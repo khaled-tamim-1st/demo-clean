@@ -362,7 +362,7 @@ export default function CleaningServicesPage() {
       </section>
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['pantry-pests-rice-flour-kuwait', 'german-cockroaches-kitchen-control', 'rodents-prevention-villas-chalets']} />
         </div>
       </section>
     </>

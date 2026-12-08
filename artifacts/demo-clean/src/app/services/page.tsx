@@ -112,7 +112,7 @@ export default function ServicesPage() {
       </section>
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['complete-guide-bedbugs-kuwait', 'termites-protection-kuwait-homes', 'rodents-prevention-villas-chalets']} />
         </div>
       </section>
     </>

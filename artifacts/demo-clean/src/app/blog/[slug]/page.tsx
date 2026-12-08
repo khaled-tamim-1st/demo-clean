@@ -64,9 +64,8 @@ export default async function ArticleDetailPage({ params }: Props) {
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: article.author.name,
-      jobTitle: article.author.role,
     },
     publisher: {
       '@type': 'Organization',
@@ -80,6 +79,9 @@ export default async function ArticleDetailPage({ params }: Props) {
       '@type': 'WebPage',
       '@id': `https://democleankw.com/blog/${article.slug}`,
     },
+    ...(article.sources && article.sources.length > 0
+      ? { citation: article.sources.map((src) => ({ '@type': 'CreativeWork', name: src.title, url: src.url })) }
+      : {}),
   };
   const schemaList: Record<string, unknown>[] = [articleSchema];
   if (article.faqs && article.faqs.length > 0) {

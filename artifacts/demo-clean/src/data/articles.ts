@@ -30,6 +30,7 @@ export interface ArticleItem {
   metaTitle: string;
   metaDescription: string;
   status?: 'published' | 'draft';
+  sources?: { title: string; url: string }[];
   faqs?: ArticleFaq[];
   quickSummary?: string[];
 }

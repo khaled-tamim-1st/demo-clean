@@ -328,7 +328,7 @@ export default function PricingPage() {
       </section>
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
-          <RelatedGuides fullWidth />
+          <RelatedGuides fullWidth slugs={['ministry-pest-control-or-private-company-kuwait', 'complete-guide-bedbugs-kuwait', 'seasonal-pest-control-kuwait-summer']} />
         </div>
       </section>
     </>
