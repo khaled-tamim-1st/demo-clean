@@ -110,6 +110,66 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      <section className="section" style={{ background: '#fff' }} id="choose" dir="rtl">
+        <div className="container">
+          <div style={{ maxWidth: '820px' }}>
+            <span className="eyebrow">دليل الاختيار</span>
+            <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#1b3f5a', margin: '10px 0 18px' }}>
+              كيف تختار الخدمة المناسبة لمشكلتك
+            </h2>
+            <p style={{ color: '#55655d', fontSize: '14.5px', lineHeight: 2, margin: '0 0 14px' }}>
+              الاختيار يبدأ من الآفة التي تراها، لا من اسم الخدمة. إذا رأيت صراصير في المطبخ أو الحمام فالمطلوب مكافحة صراصير. إذا كانت اللدغات تظهر صباحاً على الجلد أو وجدت بقعاً على المرتبة، فالمطلوب فحص بق الفراش. إذا سمعت قرضاً أو رأيت فضلات في المخزن أو خلف الأجهزة، فالمطلوب مكافحة قوارض. وإذا ظهرت أنابيب طينية أو خشب مجوّف في زاوية أو باب، فالمطلوب فحص نمل أبيض. وإذا لم تر شيئاً وتريد منع الدخول قبل بداية الموسم، فالمطلوب رش وقائي.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '14.5px', lineHeight: 2, margin: '0 0 14px' }}>
+              الأسعار تبدأ من 20 د.ك لمكافحة الصراصير في المطبخ، ومن 20 د.ك للرش الوقائي، ومن 25 د.ك لمكافحة القوارض والتعقيم، ومن 35 د.ك للغرفة في بق الفراش، ومن 50 د.ك للنمل الأبيض. الرقم النهائي يُتفق عليه بعد معرفة حجم المكان وعدد نقاط النشاط، وقبل بدء العمل. تفاصيل كل رقم وما يغيّره موجودة في صفحة <Link href="/pest-control-prices" style={{ color: '#296142', fontWeight: 700 }}>قائمة الأسعار</Link>.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '14.5px', lineHeight: 2, margin: 0 }}>
+              وفي الحالات المشتركة، ابدأ بخدمة واحدة: إذا كان المصدر من شبكة الصرف، فمعالجة المطبخ وحده لا تكفي؛ وإذا كان النشاط في أكثر من غرفة، فالمطلوب فحص كل غرفة قبل تحديد السعر. وإذا لم تكن متأكداً من نوع الآفة، أرسل صورة على واتساب ونقول لك ما الذي تحتاجه قبل أي موعد.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#f0f7fe' }} id="shared" dir="rtl">
+        <div className="container">
+          <div style={{ maxWidth: '860px' }}>
+            <span className="eyebrow">أسئلة مشتركة</span>
+            <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#1b3f5a', margin: '10px 0 18px' }}>
+              ما ينطبق على خدماتنا
+            </h2>
+            <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: '0 0 20px' }}>
+              هذه الأسئلة تتكرر مع كل خدمة، فجمعناها هنا مرة واحدة بدل تكرارها في كل صفحة.
+            </p>
+            <div style={{ display: 'grid', gap: '16px' }}>
+              <div>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#1e4663', margin: '0 0 5px' }}>الكفالة الخطية</h3>
+                <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: 0 }}>
+                  العمل الذي ننفذه يُسلَّم بكفالة خطية ومتابعة مجانية خلالها. المدة والشروط تُذكر في عرض السعر قبل التنفيذ، وما تغطيه وما لا تغطيه في <Link href="/faq" style={{ color: '#296142', fontWeight: 700 }}>الأسئلة الشائعة</Link> و<Link href="/pest-control-prices" style={{ color: '#296142', fontWeight: 700 }}>قائمة الأسعار</Link>.
+                </p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#1e4663', margin: '0 0 5px' }}>السلامة بعد المعالجة</h3>
+                <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: 0 }}>
+                  ننصح بإبعاد الأطفال ومرضى الربو والحيوانات الأليفة عن الغرف التي تُعالج أثناء العمل، وتهوية المكان قبل العودة للاستخدام. مدة العودة تُحدد في الزيارة بحسب عدد الغرف.
+                </p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#1e4663', margin: '0 0 5px' }}>التغطية في الكويت</h3>
+                <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: 0 }}>
+                  نغطي محافظات الكويت الست للمنازل والشقق والفلل والمطاعم والمستودعات، والمناطق بالتفصيل في <Link href="/coverage" style={{ color: '#296142', fontWeight: 700 }}>صفحة التغطية</Link>.
+                </p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#1e4663', margin: '0 0 5px' }}>الحجز والمعاينة</h3>
+                <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: 0 }}>
+                  اتصل على 60770589 أو أرسل رسالة واتساب على الرقم نفسه. المعاينة مجانية، والسعر يُثبت قبل التنفيذ، وموعد التنفيذ يُحدد بعد موافقتك على العرض.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section" style={{ background: '#faf9f4', paddingTop: 0 }}>
         <div className="container">
           <RelatedGuides fullWidth slugs={['complete-guide-bedbugs-kuwait', 'termites-protection-kuwait-homes', 'rodents-prevention-villas-chalets']} />

@@ -31,7 +31,7 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-about-text">
-              شركة خدمات التنظيف الشامل ومكافحة الحشرات والقوارض والتعقيم البيئي بجميع محافظات الكويت. نعتمد على ماكينات تنظيف متطورة مع كفالة 6 شهور خطية.
+              شركة خدمات التنظيف الشامل ومكافحة الحشرات والقوارض والتعقيم البيئي بجميع محافظات الكويت. نعتمد على ماكينات تنظيف متطورة مع كفالة خطية على العمل.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
               <a href={COMPANY_INFO.phoneTel} className="footer-phone-cta">

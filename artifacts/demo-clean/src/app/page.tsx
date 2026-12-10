@@ -140,6 +140,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 1.5 Answer block: what we do, where, price, warranty, how to book */}
+      <section className="section" style={{ background: '#fff', paddingBottom: 0 }} dir="rtl">
+        <div className="container">
+          <div style={{ maxWidth: '860px' }}>
+            <span className="eyebrow">باختصار</span>
+            <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#1b3f5a', margin: '10px 0 18px' }}>
+              ما الذي تقدمه ديمو كلين، وأين، وبكم
+            </h2>
+            <p style={{ color: '#55655d', fontSize: '15px', lineHeight: 2.05, margin: '0 0 14px' }}>
+              ديمو كلين شركة مكافحة حشرات وقوارض في الكويت. نعاين المكان، نحدد نوع الآفة ومصدرها، ثم ننفذ المعالجة المناسبة ونسلّمك كفالة خطية على العمل مع متابعة مجانية خلالها. الخدمات: مكافحة الصراصير، مكافحة بق الفراش، مكافحة النمل الأبيض، مكافحة القوارض، الرش الوقائي، التعقيم، ومكافحة الوزغ.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '15px', lineHeight: 2.05, margin: '0 0 14px' }}>
+              الأسعار تبدأ من 20 د.ك، والرقم النهائي يُتفق عليه بعد معرفة حجم المكان وعدد نقاط النشاط وقبل بدء العمل. التفاصيل وأسعار كل خدمة في <Link href="/pest-control-prices" style={{ color: '#296142', fontWeight: 700 }}>قائمة الأسعار</Link>.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '15px', lineHeight: 2.05, margin: '0 0 14px' }}>
+              نخدم المنازل والشقق والفلل والمطاعم والمستودعات في محافظات الكويت الست: العاصمة، حولي، الفروانية، مبارك الكبير، الأحمدي، والجهراء. ونرشدك قبل الزيارة بما تفعله وبما تتجنبه، ونشرح بعدها ما يجب مراقبته ومتى تتواصل معنا خلال فترة الكفالة.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '15px', lineHeight: 2.05, margin: '0 0 14px' }}>
+              ولا نبيع عملاً لا تحتاجه: إذا كان المطلوب وقاية لا معالجة، نقول ذلك. وإذا كانت الحالة تحتاج أكثر من زيارة، نوضح العدد قبل البدء لا بعده.
+            </p>
+            <p style={{ color: '#55655d', fontSize: '15px', lineHeight: 2.05, margin: 0 }}>
+              للحجز: اتصل على 60770589 أو أرسل رسالة واتساب على الرقم نفسه. نسألك عن نوع الآفة، وهل المكان شقة أم فيلا أم مستودع، وعدد الغرف، والمنطقة، ثم نحدد موعد الزيارة.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Proof Strip */}
       <div className="proof-strip">
         <div className="container proof-inner">
@@ -184,7 +211,7 @@ export default function HomePage() {
             </h2>
             <div className="intro-stamp">
               <b>ديمو كلين في الكويت</b>
-              رعاية متخصصة لإدارة ومكافحة الآفات من أول فحص تقييمي وحتى تعليمات السلامة والوقاية الممتدة.
+              رعاية عملية لإدارة ومكافحة الآفات من أول فحص تقييمي وحتى تعليمات السلامة والوقاية الممتدة.
             </div>
           </div>
           <div className="intro-text">

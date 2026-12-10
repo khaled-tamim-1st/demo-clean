@@ -206,6 +206,36 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
             </div>
 
+            {/* Deep content: service-specific sections */}
+            {service.deepContent && service.deepContent.length > 0 && (
+              <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
+                {service.deepContent.map((sec, i) => (
+                  <div key={i} style={{ marginTop: i === 0 ? 0 : '26px', paddingTop: i === 0 ? 0 : '22px', borderTop: i === 0 ? 'none' : '1px solid #edf0e6' }}>
+                    <h2 style={{ fontSize: '21px', fontWeight: 700, margin: '0 0 12px', color: '#1b3f5a', lineHeight: 1.6 }}>
+                      {sec.heading}
+                    </h2>
+                    {sec.paragraphs.map((par, j) => (
+                      <p key={j} style={{ color: '#546363', lineHeight: 2.1, fontSize: '15px', margin: j === 0 ? 0 : '14px 0 0' }}>
+                        {par}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {service.sources && service.sources.length > 0 && (
+              <div style={{ margin: '-12px 0 28px', fontSize: '12.5px', color: '#6f7e77', lineHeight: 1.9 }}>
+                <span style={{ fontWeight: 700, color: '#1e4663' }}>المصادر: </span>
+                {service.sources.map((src, i) => (
+                  <span key={i}>
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ color: '#44662d', textDecoration: 'underline' }}>{src.label}</a>
+                    {i < service.sources!.length - 1 ? ' · ' : ''}
+                  </span>
+                ))}
+              </div>
+            )}
+
             {/* Features */}
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
               <span className="eyebrow">لماذا ديمو كلين؟</span>
@@ -301,10 +331,11 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
               <div>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px', color: '#b5dd84' }}>
-                  الكفالة الخطية
+                  كفالة خطية على العمل
                 </h3>
                 <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.8, color: 'rgba(245,243,236,.85)' }}>
-                  {service.guaranteeText}
+                  {service.guaranteeText}{' '}
+                  <Link href="/services#shared" style={{ color: '#b5dd84', textDecoration: 'underline' }}>الشروط والتفاصيل</Link>
                 </p>
               </div>
             </div>
@@ -316,6 +347,10 @@ export default async function ServiceDetailPage({ params }: Props) {
                 أسئلة شائعة حول {service.title}
               </h2>
               <FaqAccordion items={service.faqs} includeSchema={true} />
+              <p style={{ margin: '20px 0 0', fontSize: '13.5px', color: '#5c6966', lineHeight: 1.9 }}>
+                أسئلة الكفالة والسلامة والتغطية والحجز مشتركة بين كل الخدمات، وجمعناها في مكان واحد:{' '}
+                <Link href="/services#shared" style={{ color: '#296142', fontWeight: 700 }}>ما ينطبق على خدماتنا</Link>.
+              </p>
             </div>
 
             {/* Related Blog Articles */}
