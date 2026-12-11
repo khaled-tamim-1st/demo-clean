@@ -144,7 +144,7 @@ export default function ServicesPage() {
               <div>
                 <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#1e4663', margin: '0 0 5px' }}>الكفالة الخطية</h3>
                 <p style={{ color: '#55655d', fontSize: '14px', lineHeight: 1.95, margin: 0 }}>
-                  العمل الذي ننفذه يُسلَّم بكفالة خطية ومتابعة مجانية خلالها. المدة والشروط تُذكر في عرض السعر قبل التنفيذ، وما تغطيه وما لا تغطيه في <Link href="/faq" style={{ color: '#296142', fontWeight: 700 }}>الأسئلة الشائعة</Link> و<Link href="/pest-control-prices" style={{ color: '#296142', fontWeight: 700 }}>قائمة الأسعار</Link>.
+                  العمل الذي ننفذه يُسلَّم بكفالة خطية 6 شهور ومتابعة مجانية خلالها، والشروط تُذكر في العرض قبل التنفيذ. وما تغطيه وما لا تغطيه في <Link href="/faq" style={{ color: '#296142', fontWeight: 700 }}>الأسئلة الشائعة</Link> و<Link href="/pest-control-prices" style={{ color: '#296142', fontWeight: 700 }}>قائمة الأسعار</Link>.
                 </p>
               </div>
               <div>

@@ -331,7 +331,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
               <div>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px', color: '#b5dd84' }}>
-                  كفالة خطية على العمل
+                  مدة الكفالة
                 </h3>
                 <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.8, color: 'rgba(245,243,236,.85)' }}>
                   {service.guaranteeText}{' '}

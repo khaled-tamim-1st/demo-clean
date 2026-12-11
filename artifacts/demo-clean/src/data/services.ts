@@ -623,8 +623,8 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
-    guaranteeMonths: 3,
-    guaranteeText: 'متابعة مجانية بعد التعقيم.',
+    guaranteeMonths: 6,
+    guaranteeText: 'كفالة خطية 6 شهور ومتابعة مجانية خلالها.',
     priceStartingFrom: '25 د.ك',
     targetLocations: ['المنازل بعد المكافحة', 'العيادات والمراكز الطبية', 'مدارس وحضانات الأطفال', 'مكاتب الشركات'],
     faqs: [
