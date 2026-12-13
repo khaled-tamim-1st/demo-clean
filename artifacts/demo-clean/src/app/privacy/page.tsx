@@ -1,4 +1,5 @@
 import React from 'react';
+import { contentDate } from '@/data/content-dates';
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
@@ -30,7 +31,7 @@ export default function PrivacyPolicyPage() {
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto', background: '#fff', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}>
             <h1 style={{ fontSize: '32px', color: '#1e293b', marginBottom: '24px', textAlign: 'center' }}>سياسة الخصوصية</h1>
-            <p style={{ color: '#64748b', marginBottom: '32px', textAlign: 'center' }}>آخر تحديث: {new Date().toLocaleDateString('ar-EG')}</p>
+            <p style={{ color: '#64748b', marginBottom: '32px', textAlign: 'center' }}>آخر تحديث: {new Date(contentDate('/privacy')).toLocaleDateString('ar-EG', { timeZone: 'UTC' })}</p>
             
             <div style={{ lineHeight: '1.8', color: '#334155', fontSize: '16px' }}>
               <h2 style={{ fontSize: '22px', color: '#0f172a', marginTop: '32px', marginBottom: '16px' }}>1. مقدمة</h2>

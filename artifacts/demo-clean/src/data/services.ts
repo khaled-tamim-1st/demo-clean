@@ -27,6 +27,7 @@ export interface ServiceItem {
   targetLocations: string[];
   deepContent?: { heading: string; paragraphs: string[] }[];
   sources?: { label: string; url: string }[];
+  related?: string[];
   faqs: ServiceFaq[];
   metaTitle: string;
   metaDescription: string;
@@ -99,6 +100,7 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
+    related: ['preventive-spraying', 'rodents'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور.',
     priceStartingFrom: '20 د.ك',
@@ -214,6 +216,7 @@ export const servicesData: ServiceItem[] = [
       { label: 'EPA — Do-it-yourself Bed Bug Control', url: 'https://www.epa.gov/bedbugs/do-it-yourself-bed-bug-control' },
       { label: 'EPA — How to Find Bed Bugs', url: 'https://www.epa.gov/bedbugs/how-find-bed-bugs' }
     ],
+    related: ['disinfection'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور تشمل إعادة المعالجة مجاناً عند ظهور بق خلال الكفالة.',
     priceStartingFrom: '35 د.ك',
@@ -323,6 +326,7 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
+    related: ['rodents', 'preventive-spraying'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور.',
     priceStartingFrom: '50 د.ك',
@@ -434,6 +438,7 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
+    related: ['gecko-control', 'preventive-spraying'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور مع متابعة مجانية.',
     priceStartingFrom: '25 د.ك',
@@ -537,6 +542,7 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
+    related: ['cockroaches', 'bedbugs'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية لمدة 6 شهور من تاريخ الخدمة مع رش مجاني عند ملاحظة حشرات خلال فترة الكفالة.',
     priceStartingFrom: '20 د.ك',
@@ -623,6 +629,7 @@ export const servicesData: ServiceItem[] = [
         ]
       }
     ],
+    related: ['cockroaches', 'rodents'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور ومتابعة مجانية خلالها.',
     priceStartingFrom: '25 د.ك',
@@ -688,6 +695,7 @@ export const servicesData: ServiceItem[] = [
         description: 'تسليم كفالة خطية 6 شهور مع نصائح لسد الفتحات.'
       }
     ],
+    related: ['cockroaches', 'rodents'],
     guaranteeMonths: 6,
     guaranteeText: 'كفالة خطية 6 شهور، تشمل إعادة الرش مجاناً عند رصد أي نشاط خلال الكفالة.',
     priceStartingFrom: '25 د.ك',

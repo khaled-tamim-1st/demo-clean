@@ -340,6 +340,30 @@ export default async function ServiceDetailPage({ params }: Props) {
               </div>
             </div>
 
+            {/* Related services: contextual links between services */}
+            {service.related && service.related.length > 0 && (
+              <div style={{ background: '#fff', padding: '28px 32px', borderRadius: '10px', border: '1px solid #e2e4db', marginBottom: '28px' }}>
+                <h2 style={{ fontSize: '19px', fontWeight: 700, margin: '0 0 14px', color: '#1b3f5a' }}>
+                  خدمات ذات صلة
+                </h2>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {service.related.map((relSlug) => {
+                    const rel = servicesData.find((x) => x.slug === relSlug);
+                    if (!rel) return null;
+                    return (
+                      <li key={relSlug} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                        <ArrowLeft size={15} style={{ color: '#559a35', flex: 'none', marginTop: '4px' }} />
+                        <span style={{ fontSize: '14px', color: '#536361', lineHeight: 1.85 }}>
+                          <Link href={`/services/${rel.slug}`} style={{ color: '#296142', fontWeight: 700 }}>{rel.title}</Link>
+                          {' '}— {rel.shortDescription}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+
             {/* Service FAQs */}
             <div style={{ background: '#fff', padding: '32px', borderRadius: '10px', border: '1px solid #e2e4db' }}>
               <span className="eyebrow">أسئلة شائعة</span>
